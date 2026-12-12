@@ -90,7 +90,16 @@
     card.textContent = '';
     var h = document.createElement('p'); h.className = 'gc-h'; h.textContent = 'This Field Guide Was Given to You By'; card.appendChild(h);
     var who = document.createElement('p'); who.className = 'gc-sign'; who.textContent = 'Signed: ' + (s.from || '______') + ', because:'; card.appendChild(who);
-    var r = document.createElement('p'); r.className = 'gc-r'; r.textContent = '\u2611 ' + reasonText(s); card.appendChild(r);
+    var ul = document.createElement('ul'); ul.className = 'gc-list';
+    REASONS.forEach(function (txt, i) {
+      var li = document.createElement('li'), on = i === s.why;
+      li.className = on ? 'on' : 'off';
+      li.innerHTML = '<span class="gc-box" aria-hidden="true">' + (on ? '\u2611' : '\u2610') + '</span>';
+      var t = document.createElement('span'); t.textContent = on ? reasonText(s) : txt; li.appendChild(t);
+      if (on) li.setAttribute('aria-label', 'Ticked: ' + t.textContent);
+      ul.appendChild(li);
+    });
+    card.appendChild(ul);
     if (s.to) { var t = document.createElement('p'); t.className = 'gc-to'; t.textContent = 'For ' + s.to; card.insertBefore(t, h); }
     if (s.note) { var n = document.createElement('p'); n.className = 'gc-note'; n.textContent = s.note; card.appendChild(n); }
     $('mail').href = 'mailto:?subject=' + encodeURIComponent(SUBJECT) + '&body=' + encodeURIComponent(body);

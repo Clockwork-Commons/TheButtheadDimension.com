@@ -32,7 +32,7 @@
       <p class="gc-to" id="g-to" hidden></p>
       <p class="gc-h">This Field Guide Was Given to You By</p>
       <p class="gc-sign" id="g-sign">Signed: ______, because:</p>
-      <p class="gc-r" id="g-r"></p>
+      <ul class="gc-list" id="g-r"></ul>
       <p class="gc-chapter mono" id="g-ch" hidden></p>
       <div id="g-note-wrap" hidden><p class="gc-note" id="g-note"></p><p class="gc-disclaim"><span class="draft">This note was written by the sender, not by Clockwork Commons.</span></p></div>
     </div>
@@ -60,7 +60,14 @@
   var $ = function (id) { return document.getElementById(id); };
   if (to) { $('g-to').textContent = 'For ' + to; $('g-to').hidden = false; document.title = 'For ' + to + ' \u00b7 The Butthead Dimension'; }
   $('g-sign').textContent = 'Signed: ' + (from || '______') + ', because:';
-  $('g-r').textContent = '\u2611 ' + r;
+  REASONS.forEach(function (txt, i) {
+    var li = document.createElement('li'), on = i === why;
+    li.className = on ? 'on' : 'off';
+    li.innerHTML = '<span class="gc-box" aria-hidden="true">' + (on ? '\u2611' : '\u2610') + '</span>';
+    var t = document.createElement('span'); t.textContent = on ? r : txt; li.appendChild(t);
+    if (on) li.setAttribute('aria-label', 'Ticked: ' + t.textContent);
+    $('g-r').appendChild(li);
+  });
   if (why === 3 && CH[ch]) { $('g-ch').textContent = 'Chapter ' + ch + ': ' + CH[ch]; $('g-ch').hidden = false; }
   if (note) { $('g-note').textContent = note; $('g-note-wrap').hidden = false; }
 }

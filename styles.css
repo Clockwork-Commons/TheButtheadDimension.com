@@ -336,3 +336,11 @@ button.btn { font-size: 1.05rem; }
 }
 @media print { body:not(.print-card) .drawer-more { display: none !important; } }
 p, li, dd { text-wrap: pretty; }
+/* the gift page shows all five reasons, the chosen one ticked */
+.gc-list { list-style: none; padding: 0; margin: 0.2rem 0 0.9rem; }
+.gc-list li { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: 0.2rem; margin: 0 0 0.45rem; font-size: 1.05rem; line-height: 1.4; }
+.gc-box { font-size: 1.25rem; line-height: 1.1; }
+.gc-list li.off { color: #6b6f64; }
+.gc-list li.on { color: var(--ink); font-weight: 600; }
+.gc-list li.on .gc-box { color: var(--ox); }
+.gift-card.big .gc-list li { font-size: 1.15rem; }
