@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2xbe3BpwzIX72ZU0dMaTQj9XQGQT6tIBM7u+DghBCws='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Send someone the book · The Butthead Dimension</title>
 <meta name="claude:search" content="The site for The Butthead Dimension, a satirical field guide to bad coworkers narrated by Glenn Widdershins. Covers, editions, the Playground Scale, and a Chat with Glenn page to paste into an AI assistant. Cream paper, field-guide green, and Gruff the goat.">
@@ -32,12 +33,13 @@
   <p class="dek"><span class="draft">Fill in the gift page, then send it from your own email. They get a page with their name on it and the whole book, free.</span></p>
 </div></section>
 <section class="sheet"><div class="wrap gift-grid">
-  <form id="gf" class="gift-form" autocomplete="off" onsubmit="return false">
+  <form id="gf" class="gift-form" autocomplete="off">
     <label for="to"><span class="draft">Their name</span></label><input id="to" type="text" maxlength="40">
     <label for="from"><span class="draft">Your name</span></label><input id="from" type="text" maxlength="40">
     <fieldset><legend><span class="draft">Because:</span></legend><label class="reason"><input type="radio" name="why" value="0" checked><span>You’re one of the Good Ones, and you deserve a laugh.</span></label><label class="reason"><input type="radio" name="why" value="1"><span>You got promoted. Congratulations, and sorry.</span></label><label class="reason"><input type="radio" name="why" value="2"><span>You’re leaving, and you’ll need this where you’re going.</span></label><label class="reason"><input type="radio" name="why" value="3"><span>You’re staying. So am I. Let’s both read Chapter <select id="ch" aria-label="Which chapter"><option value="">pick one</option><option value="1">Chapter 1, The Over-Delegator</option><option value="2">Chapter 2, The Ping Vampire</option><option value="3">Chapter 3, The Reply-All Kraken</option><option value="4">Chapter 4, The Information Dragon</option><option value="5">Chapter 5, The Passive-Aggressive Prophet</option><option value="6">Chapter 6, The AI Slop Merchant</option><option value="7">Chapter 7, The Arsonist-Firefighter</option><option value="8">Chapter 8, The Micromanager from Dimension 9</option><option value="9">Chapter 9, The Seagull Manager</option><option value="10">Chapter 10, The Phantom Boss</option><option value="11">Chapter 11, The Feedback Fog Machine</option><option value="12">Chapter 12, The Deadline Illusionist</option><option value="13">Chapter 13, The Meeting Necromancer</option><option value="14">Chapter 14, The Chaos Intern (Spoiler: Not the Butthead)</option><option value="15">Chapter 15, The HiPPO</option><option value="16">Chapter 16, The Re-Org Tornado</option><option value="17">Chapter 17, The Dotted-Line Hydra</option><option value="18">Chapter 18, The Priority Piñata</option><option value="19">Chapter 19, The Watermelon Wizard</option><option value="20">Chapter 20, The Committee Blob</option><option value="21">Chapter 21, Recruiting the Good Ones</option><option value="22">Chapter 22, Fighting Fire with Paperwork</option><option value="23">Chapter 23, The Great Fridge Cleanout</option><option value="24">Chapter 24, Holding the Door</option></select>.</span></label><label class="reason"><input type="radio" name="why" value="4"><span>No reason. Definitely no reason. Please see page <input id="pg" type="number" min="1" max="245" inputmode="numeric" aria-label="Which page" class="pg">.</span></label></fieldset>
     <label for="note"><span class="draft">A note of your own (optional)</span></label>
     <textarea id="note" maxlength="280" rows="3"></textarea>
+    <p class="small gift-scrubbed" id="scrubbed" hidden role="status"><span class="draft">Gift pages carry no links, so web addresses, email addresses, and handles are left out of what you send.</span></p>
     <p class="small"><span class="draft">Page numbers are the free PDF’s. Nothing you type is sent to us or kept: it rides along in the link, and only you and the person you send it to will see it.</span></p>
   </form>
   <div class="gift-send">
@@ -60,10 +62,49 @@
   var CH = {"1": "The Over-Delegator", "2": "The Ping Vampire", "3": "The Reply-All Kraken", "4": "The Information Dragon", "5": "The Passive-Aggressive Prophet", "6": "The AI Slop Merchant", "7": "The Arsonist-Firefighter", "8": "The Micromanager from Dimension 9", "9": "The Seagull Manager", "10": "The Phantom Boss", "11": "The Feedback Fog Machine", "12": "The Deadline Illusionist", "13": "The Meeting Necromancer", "14": "The Chaos Intern (Spoiler: Not the Butthead)", "15": "The HiPPO", "16": "The Re-Org Tornado", "17": "The Dotted-Line Hydra", "18": "The Priority Pi\u00f1ata", "19": "The Watermelon Wizard", "20": "The Committee Blob", "21": "Recruiting the Good Ones", "22": "Fighting Fire with Paperwork", "23": "The Great Fridge Cleanout", "24": "Holding the Door"};
   var BASE = 'https://thebuttheaddimension.com/gift/open.html';
   var $ = function (id) { return document.getElementById(id); };
+/* Gift pages carry nothing linky: web addresses, domains, emails, handles, IP addresses, and paths are
+   taken out of every name and note, on the sender's form and again on the recipient's page.
+   It errs on the side of removing too much. Kept in kit/scrub.js; build.py and tests read it from here. */
+function scrub(s) {
+  if (!s) return { text: '', removed: false };
+  var t = String(s).normalize('NFKC');
+  t = t.replace(/[­᠎​-‏‪-‮⁠-⁯﻿]/g, '');
+  t = t.replace(/[\u0000-\u0009\u000B-\u001F\u007F-\u009F]/g, ' ');
+  var before = t;
+  var DOT = '(?:\\.|\\s*[\\[(<{]\\s*(?:\\.|dot)\\s*[\\])>}]\\s*|\\s+dot\\s+)';
+  var TLD = '(?:com|net|org|io|co|us|me|info|biz|ly|app|dev|xyz|ai|gg|tv|edu|gov|uk|ca|au|de|link|site|online|store|shop|page|club|live|fm|to|sh|so|cc|ws|tk|ru|cn|in|be|fr|it|es|nl|ch|se|no|pl|br|mx|jp)';
+  var rules = [
+    /<[^>]*>?|[<>]/g,
+    /(?:[\p{L}][\p{L}\p{N}+.\-]*:\/\/|\b(?:mailto|tel|sms|javascript|data|file|ftp|news|irc|magnet|skype|whatsapp|tg|callto|blob|vbscript|intent|market)\s*:)\S*/giu,
+    /\S*\bw{3}\d*\b\S*/giu,
+    /\S*\bw{3}\s+dot\s+\S*/giu,
+    /\S+@\S+/gu,
+    /@[\p{L}\p{N}_.]+/gu,
+    new RegExp('\\b\\d{1,3}(?:' + DOT + '\\d{1,3}){3}\\b(?:[:/]\\S*)?', 'giu'),
+    new RegExp('[\\p{L}\\p{N}_\\-]+(?:' + DOT + '[\\p{L}\\p{N}_\\-]+)*(?:\\.|\\s*[\\[(<{]\\s*\\.\\s*[\\])>}]\\s*)\\p{L}{2,24}(?![\\p{L}\\p{N}])(?:[/?#:]\\S*)?', 'giu'),
+    new RegExp('[\\p{L}\\p{N}_\\-]+(?:\\s+dot\\s+|\\s*[\\[(<{]\\s*dot\\s*[\\])>}]\\s*)' + TLD + '(?![\\p{L}\\p{N}])\\S*', 'giu'),
+    new RegExp('(?:^|\\s)dot\\s+' + TLD + '(?![\\p{L}\\p{N}])\\S*', 'giu')
+  ];
+  var KEEP = /^(?:and\/or|either\/or|he\/him|she\/her|they\/them|his\/her|him\/her|w\/|w\/o|[\d\/.\-]+)$/i;
+  for (var pass = 0, prev = null; pass < 5 && prev !== t; pass++) {
+    prev = t;
+    rules.forEach(function (r) { t = t.replace(r, ' '); });
+    t = t.replace(/\S*[\p{L}\p{N}]\/\S+|\S*\\\S*/gu, function (m) { return KEEP.test(m.replace(/[.,!?;:)]+$/, '')) ? m : ' '; });
+  }
+  var changed = t !== before;
+  t = t.split('\n').map(function (l) { return l.replace(/[ \t]{2,}/g, ' ').replace(/\s+([.,!?;:])/g, '$1').trim(); }).join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  return { text: t, removed: changed };
+}
+
+  var SCRUBBED = false;
   function val(id) { return ($(id).value || '').trim(); }
+  function clean(id) { var r = scrub(val(id)); if (r.removed) SCRUBBED = true; return r.text; }
   function state() {
     var w = +(document.querySelector('input[name=why]:checked') || { value: 0 }).value;
-    return { to: val('to'), from: val('from'), why: w, ch: w === 3 ? val('ch') : '', pg: w === 4 ? val('pg') : '', note: val('note') };
+    SCRUBBED = false;
+    var st = { to: clean('to'), from: clean('from'), why: w, ch: w === 3 ? val('ch') : '', pg: w === 4 ? val('pg') : '', note: clean('note') };
+    $('scrubbed').hidden = !SCRUBBED;
+    return st;
   }
   function reasonText(s) {
     var r = REASONS[s.why];
@@ -106,6 +147,7 @@
     $('outlook').href = 'https://outlook.office.com/mail/deeplink/compose?subject=' + encodeURIComponent(SUBJECT) + '&body=' + encodeURIComponent(body);
     $('gmail').href = 'https://mail.google.com/mail/?view=cm&fs=1&su=' + encodeURIComponent(SUBJECT) + '&body=' + encodeURIComponent(body);
   }
+  $('gf').addEventListener('submit', function (e) { e.preventDefault(); });
   $('gf').addEventListener('input', update);
   $('gf').addEventListener('change', update);
   $('ch').addEventListener('change', function () { document.querySelector('input[name=why][value="3"]').checked = true; update(); });

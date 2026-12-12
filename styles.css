@@ -347,3 +347,5 @@ p, li, dd { text-wrap: pretty; }
 .gift-card.big .gc-list li { font-size: 1.15rem; }
 
 @media (max-width: 40rem) { .ed-pic { height: 13rem; } .editions { gap: 1.2rem; } }
+.checksum code { font: 0.78rem/1.5 'Courier Prime', monospace; overflow-wrap: anywhere; color: var(--quiet); }
+.gift-scrubbed { color: var(--ox); }
