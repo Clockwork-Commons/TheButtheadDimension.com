@@ -90,6 +90,31 @@
         <figcaption class="small center"><span class="draft">As it will print: one landscape page.</span></figcaption>
       </figure>
     </div>
+
+    <div class="drawer-more">
+      <section class="member" aria-labelledby="mc-h">
+        <h3 class="sc" id="mc-h"><span class="draft">Your membership card</span></h3>
+        <p class="note"><span class="draft">Type your name and print it. It fits a wallet. The right key makes it gold.</span></p>
+        <label for="mc-name"><span class="draft">Your name, as it should appear</span></label>
+        <input id="mc-name" type="text" maxlength="32">
+        <div class="mcard" id="mcard" aria-label="Your membership card, as it will print">
+          <img class="gg" src="../img/gold-gruff.svg" alt="" width="64" height="34">
+          <p class="mc-soc sc">The Golden Gruff Society</p>
+          <p class="mc-name" id="mc-show">&nbsp;</p>
+          <p class="mc-kind sc" id="mc-kind">Provisional Member (Visitor)</p>
+          <p class="mc-foot mono"><span id="mc-no">No. ——</span><span>Member since a Tuesday</span></p>
+          <p class="mc-duty"><span class="draft">Catch a Good One in the act, and say so.</span></p>
+        </div>
+        <p class="actions"><button class="btn btn-solid" type="button" id="mc-print"><span class="draft">Print my card</span></button></p>
+      </section>
+      <section class="drawer-links" aria-labelledby="dl-h">
+        <h3 class="sc" id="dl-h"><span class="draft">Also in the drawer</span></h3>
+        <ul>
+          <li><a href="../printables/good-one-cards.pdf"><b><span class="draft">Good One spotting cards</span></b></a> <span class="draft">Eight pocket cards to hand out. Fridays: one card, one person, one specific thing they did.</span></li>
+          <li><a href="../now-what/index.html"><b><span class="draft">Someone gave me this book. Now what?</span></b></a> <span class="draft">A gentle first week with the book, for anyone who found it on their desk.</span></li>
+        </ul>
+      </section>
+    </div>
     <img class="walk" src="../img/gruff-walk.svg" alt="Gruff walking off with his VISITOR badge, a trail of hoofprints behind him." width="660" height="330">
   </div>
 </section>
@@ -99,7 +124,9 @@
   var KEY = "GRUFFUS-AUREUS", GREET = {right:"Welcome, member. Gruff has been expecting you. He would never say so.",wrong:"That isn\u2019t the key. But I see you found the Rift, so come in. Gruff won\u2019t tell.",none:"No key? The door was propped open anyway. Somebody around here holds doors."};
   var norm = function (s) { return s.toUpperCase().replace(/[^A-Z]/g, ''); };
   var door = document.getElementById('door'), greeting = document.getElementById('greeting'), drawer = document.getElementById('drawer');
+  window.__memberKind = 'none';
   function open(kind) {
+    window.__memberKind = kind; mcUpdate();
     greeting.textContent = GREET[kind]; greeting.hidden = false; greeting.className = 'greeting is-' + kind;
     drawer.hidden = false;
     setTimeout(function () { drawer.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 900);
@@ -131,7 +158,20 @@
   }
   boxes.forEach(function (b) { b.addEventListener('change', limit); });
   ['who', 'own', 'by', 'when'].forEach(function (id) { $(id).addEventListener('input', draw); });
-  $('print').addEventListener('click', function () { try { window.print(); } catch (err) {} });
+  $('print').addEventListener('click', function () { document.body.classList.remove('print-card'); try { window.print(); } catch (err) {} });
+  function mcUpdate() {
+    var gold = window.__memberKind === 'right', el = document.getElementById('mcard');
+    if (!el) return;
+    el.classList.toggle('gold', gold);
+    document.getElementById('mc-kind').textContent = gold ? 'Full Member' : 'Provisional Member (Visitor)';
+    var n = (document.getElementById('mc-name').value || '').trim();
+    document.getElementById('mc-show').textContent = n || ' ';
+    var h = 0; for (var i = 0; i < n.length; i++) h = (h * 31 + n.charCodeAt(i)) % 9973;
+    document.getElementById('mc-no').textContent = n ? 'No. ' + String(h + 1).padStart(4, '0') : 'No. ——';
+  }
+  document.getElementById('mc-name').addEventListener('input', mcUpdate);
+  document.getElementById('mc-print').addEventListener('click', function () { document.body.classList.add('print-card'); try { window.print(); } catch (err) {} setTimeout(function () { document.body.classList.remove('print-card'); }, 1000); });
+  mcUpdate();
   draw();
 }
 </script>
