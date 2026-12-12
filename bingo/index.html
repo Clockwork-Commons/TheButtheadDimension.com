@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ENhd73iGG5LgYiJtJvl4Ln36oDnGxD85z0xKHvCfD4g='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-45azoNBBm9XTEFglStXbV7vmEWYgmY/aQlWJRMhUHig='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Butthead Bingo · The Butthead Dimension</title>
 <meta name="claude:search" content="The site for The Butthead Dimension, a satirical field guide to bad coworkers narrated by Glenn Widdershins. Covers, editions, the Playground Scale, and a Chat with Glenn page to paste into an AI assistant. Cream paper, field-guide green, and Gruff the goat.">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../img/peek-color.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../styles.css?v=893ad61f32">
 </head>
 <body>
 <div class="preview-bar">Private preview. Lines with a dotted underline are new site copy waiting for the editor; the rest is the book's own text.</div>
@@ -50,7 +50,7 @@
     <img src="../img/peek-color.svg" alt="" width="172" height="90">
     <p class="pop-h" id="pop-h"></p>
     <p class="pop-sub" id="pop-sub"></p>
-    <p class="pop-actions"><button type="button" class="btn btn-solid pop-keep"><span class="draft">Keep playing</span></button>
+    <p class="pop-actions"><button type="button" class="btn btn-solid pop-keep"><span class="draft">Go for Blackout</span></button>
       <button type="button" class="btn btn-line pop-new"><span class="draft">New card</span></button></p>
   </div>
   <div class="pop-black" hidden>
@@ -100,9 +100,9 @@
     var inWin = {};
     st.won.forEach(function (l) { l.forEach(function (i) { inWin[i] = true; }); });
     squares.forEach(function (s, i) { s.classList.toggle('win', !!inWin[i]); });
-    m.textContent = st.full ? SAY.full + ' ' + SAY.full_sub : st.won.length ? SAY.bingo + ' ' + SAY.bingo_sub : '';
+    m.textContent = st.full ? SAY.full : st.won.length > 1 ? SAY.more + ' ' + st.won.length + ' lines.' : st.won.length ? SAY.bingo + ' ' + SAY.bingo_sub : '';
     if (st.full && !wasFull) announce('', '', true);
-    else if (st.won.length > lastLines) announce(lastLines ? SAY.more : SAY.bingo, SAY.bingo_sub);
+    else if (st.won.length && !lastLines) announce(SAY.bingo, SAY.bingo_sub);
     lastLines = st.won.length; wasFull = st.full;
   }
   function deal(cells) {
