@@ -394,3 +394,13 @@ p, li, dd { text-wrap: pretty; }
   .pop-stamp { width: 4.2rem; height: 4.2rem; font-size: 0.66rem; right: -0.3rem; }
 }
 .bingo-pop img.pop-gold { width: 6.5rem; } @media (max-width: 40rem) { .bingo-pop img.pop-gold { width: 4.8rem; } }
+/* quiz: skipped statements */
+.qs .q.missed { background: rgba(196,160,74,0.18); box-shadow: inset 4px 0 0 var(--ox); }
+.qs .q.flash { animation: qflash 1.4s ease-out; }
+@keyframes qflash { 0%, 40% { background: rgba(196,160,74,0.55); } 100% { background: rgba(196,160,74,0.18); } }
+.t-skip { font-size: 0.88rem; color: var(--ox); margin: 0.2rem 0 0; }
+.linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--green); text-decoration: underline; cursor: pointer; }
+.basis { color: var(--quiet); font-style: italic; }
+@media (max-width: 52rem) { .t-skip { grid-column: 1 / -1; margin: 0; } }
+@media (prefers-reduced-motion: reduce) { .qs .q.flash { animation: none; } }
+.qs .q.missed .q-n { color: var(--ox); font-weight: 700; }

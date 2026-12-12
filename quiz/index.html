@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3clnFUFrgYF63eNS1fUhMThfSalBG6madDqISeAtV7Q='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aCrgHraIZ9SY7KcAs2X3Jb4gTkZ71WRK6bM9JstpKnM='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Am I the Butthead? · The Butthead Dimension</title>
 <meta name="claude:search" content="The site for The Butthead Dimension, a satirical field guide to bad coworkers narrated by Glenn Widdershins. Covers, editions, the Playground Scale, and a Chat with Glenn page to paste into an AI assistant. Cream paper, field-guide green, and Gruff the goat.">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../img/peek-color.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../styles.css?v=893ad61f32">
+<link rel="stylesheet" href="../styles.css?v=33b41ddb92">
 </head>
 <body>
 <div class="preview-bar">Private preview. Lines with a dotted underline are new site copy waiting for the editor; the rest is the book's own text.</div>
@@ -43,7 +43,7 @@
     <form id="quiz" class="quiz" autocomplete="off">
       <p class="q-head"><span class="sc">In the last month, I…</span><span class="q-key mono">0 never · 1 sometimes · 2 often</span></p>
       <ol class="qs">
-<li class="q" data-ch="1">
+<li class="q" id="q1" data-ch="1">
   <span class="q-n mono">1</span>
   <span class="q-t">Handed off work within minutes of getting it, without saying what I’d still own <span class="q-read mono">Ch. 1 · The Over-Delegator</span></span>
   <span class="q-score" role="radiogroup" aria-label="Statement 1">
@@ -52,7 +52,7 @@
     <label><input type="radio" name="q1" value="2"><span>2</span></label>
   </span>
 </li>
-<li class="q" data-ch="2">
+<li class="q" id="q2" data-ch="2">
   <span class="q-n mono">2</span>
   <span class="q-t">Sent messages that said only “hey,” “?”, or “just checking in” <span class="q-read mono">Ch. 2 · The Ping Vampire</span></span>
   <span class="q-score" role="radiogroup" aria-label="Statement 2">
@@ -61,7 +61,7 @@
     <label><input type="radio" name="q2" value="2"><span>2</span></label>
   </span>
 </li>
-<li class="q" data-ch="3">
+<li class="q" id="q3" data-ch="3">
   <span class="q-n mono">3</span>
   <span class="q-t">Added someone’s boss to a thread “for visibility” <span class="q-read mono">Ch. 3 · The Reply-All Kraken</span></span>
   <span class="q-score" role="radiogroup" aria-label="Statement 3">
@@ -70,7 +70,7 @@
     <label><input type="radio" name="q3" value="2"><span>2</span></label>
   </span>
 </li>
-<li class="q" data-ch="4">
+<li class="q" id="q4" data-ch="4">
   <span class="q-n mono">4</span>
   <span class="q-t">Was the only one who knew how to do something important, and liked it that way <span class="q-read mono">Ch. 4 · The Information Dragon</span></span>
   <span class="q-score" role="radiogroup" aria-label="Statement 4">
@@ -79,7 +79,7 @@
     <label><input type="radio" name="q4" value="2"><span>2</span></label>
   </span>
 </li>
-<li class="q" data-ch="5">
+<li class="q" id="q5" data-ch="5">
   <span class="q-n mono">5</span>
   <span class="q-t">Said “hmm” or “interesting choice” instead of stating a specific concern <span class="q-read mono">Ch. 5 · The Passive-Aggressive Prophet</span></span>
   <span class="q-score" role="radiogroup" aria-label="Statement 5">
@@ -88,7 +88,7 @@
     <label><input type="radio" name="q5" value="2"><span>2</span></label>
   </span>
 </li>
-<li class="q" data-ch="6">
+<li class="q" id="q6" data-ch="6">
   <span class="q-n mono">6</span>
   <span class="q-t">Sent AI-generated text I hadn’t fully read <span class="q-read mono">Ch. 6 · The AI Slop Merchant</span></span>
   <span class="q-score" role="radiogroup" aria-label="Statement 6">
@@ -97,7 +97,7 @@
     <label><input type="radio" name="q6" value="2"><span>2</span></label>
   </span>
 </li>
-<li class="q" data-ch="7">
+<li class="q" id="q7" data-ch="7">
   <span class="q-n mono">7</span>
   <span class="q-t">Stayed up late fixing a problem I could have prevented <span class="q-read mono">Ch. 7 · The Arsonist-Firefighter</span></span>
   <span class="q-score" role="radiogroup" aria-label="Statement 7">
@@ -106,7 +106,7 @@
     <label><input type="radio" name="q7" value="2"><span>2</span></label>
   </span>
 </li>
-<li class="q" data-ch="8">
+<li class="q" id="q8" data-ch="8">
   <span class="q-n mono">8</span>
   <span class="q-t">Asked for updates more often than I actually needed them <span class="q-read mono">Ch. 8 · The Micromanager from Dimension 9</span></span>
   <span class="q-score" role="radiogroup" aria-label="Statement 8">
@@ -115,7 +115,7 @@
     <label><input type="radio" name="q8" value="2"><span>2</span></label>
   </span>
 </li>
-<li class="q" data-ch="9">
+<li class="q" id="q9" data-ch="9">
   <span class="q-n mono">9</span>
   <span class="q-t">Gave my opinion on a project for the first time at its final review <span class="q-read mono">Ch. 9 · The Seagull Manager</span></span>
   <span class="q-score" role="radiogroup" aria-label="Statement 9">
@@ -124,7 +124,7 @@
     <label><input type="radio" name="q9" value="2"><span>2</span></label>
   </span>
 </li>
-<li class="q" data-ch="10">
+<li class="q" id="q10" data-ch="10">
   <span class="q-n mono">10</span>
   <span class="q-t">Canceled a one-on-one with someone who reports to me <span class="q-read mono">Ch. 10 · The Phantom Boss</span></span>
   <span class="q-score" role="radiogroup" aria-label="Statement 10">
@@ -133,7 +133,7 @@
     <label><input type="radio" name="q10" value="2"><span>2</span></label>
   </span>
 </li>
-<li class="q" data-ch="11">
+<li class="q" id="q11" data-ch="11">
   <span class="q-n mono">11</span>
   <span class="q-t">Gave feedback I couldn’t back up with a specific example <span class="q-read mono">Ch. 11 · The Feedback Fog Machine</span></span>
   <span class="q-score" role="radiogroup" aria-label="Statement 11">
@@ -142,7 +142,7 @@
     <label><input type="radio" name="q11" value="2"><span>2</span></label>
   </span>
 </li>
-<li class="q" data-ch="12">
+<li class="q" id="q12" data-ch="12">
   <span class="q-n mono">12</span>
   <span class="q-t">Let a date slip without telling everyone affected the same day <span class="q-read mono">Ch. 12 · The Deadline Illusionist</span></span>
   <span class="q-score" role="radiogroup" aria-label="Statement 12">
@@ -151,7 +151,7 @@
     <label><input type="radio" name="q12" value="2"><span>2</span></label>
   </span>
 </li>
-<li class="q" data-ch="13">
+<li class="q" id="q13" data-ch="13">
   <span class="q-n mono">13</span>
   <span class="q-t">Reopened a decision without any new information <span class="q-read mono">Ch. 13 · The Meeting Necromancer</span></span>
   <span class="q-score" role="radiogroup" aria-label="Statement 13">
@@ -160,7 +160,7 @@
     <label><input type="radio" name="q13" value="2"><span>2</span></label>
   </span>
 </li>
-<li class="q" data-ch="14">
+<li class="q" id="q14" data-ch="14">
   <span class="q-n mono">14</span>
   <span class="q-t">Gave someone new a task without showing them what “done” looks like <span class="q-read mono">Ch. 14 · The Chaos Intern (Spoiler: Not the Butthead)</span></span>
   <span class="q-score" role="radiogroup" aria-label="Statement 14">
@@ -169,7 +169,7 @@
     <label><input type="radio" name="q14" value="2"><span>2</span></label>
   </span>
 </li>
-<li class="q" data-ch="15">
+<li class="q" id="q15" data-ch="15">
   <span class="q-n mono">15</span>
   <span class="q-t">Stated my opinion first in a meeting where I was the most senior person <span class="q-read mono">Ch. 15 · The HiPPO</span></span>
   <span class="q-score" role="radiogroup" aria-label="Statement 15">
@@ -178,7 +178,7 @@
     <label><input type="radio" name="q15" value="2"><span>2</span></label>
   </span>
 </li>
-<li class="q" data-ch="16">
+<li class="q" id="q16" data-ch="16">
   <span class="q-n mono">16</span>
   <span class="q-t">Proposed changing a structure without naming the problem it would solve <span class="q-read mono">Ch. 16 · The Re-Org Tornado</span></span>
   <span class="q-score" role="radiogroup" aria-label="Statement 16">
@@ -187,7 +187,7 @@
     <label><input type="radio" name="q16" value="2"><span>2</span></label>
   </span>
 </li>
-<li class="q" data-ch="17">
+<li class="q" id="q17" data-ch="17">
   <span class="q-n mono">17</span>
   <span class="q-t">Said “Fine by me if it’s fine with the others” instead of deciding or naming who decides <span class="q-read mono">Ch. 17 · The Dotted-Line Hydra</span></span>
   <span class="q-score" role="radiogroup" aria-label="Statement 17">
@@ -196,7 +196,7 @@
     <label><input type="radio" name="q17" value="2"><span>2</span></label>
   </span>
 </li>
-<li class="q" data-ch="18">
+<li class="q" id="q18" data-ch="18">
   <span class="q-n mono">18</span>
   <span class="q-t">Said yes to new work without asking what should drop <span class="q-read mono">Ch. 18 · The Priority Piñata</span></span>
   <span class="q-score" role="radiogroup" aria-label="Statement 18">
@@ -205,7 +205,7 @@
     <label><input type="radio" name="q18" value="2"><span>2</span></label>
   </span>
 </li>
-<li class="q" data-ch="19">
+<li class="q" id="q19" data-ch="19">
   <span class="q-n mono">19</span>
   <span class="q-t">Reported something as green when I privately knew it was at risk <span class="q-read mono">Ch. 19 · The Watermelon Wizard</span></span>
   <span class="q-score" role="radiogroup" aria-label="Statement 19">
@@ -214,7 +214,7 @@
     <label><input type="radio" name="q19" value="2"><span>2</span></label>
   </span>
 </li>
-<li class="q" data-ch="20">
+<li class="q" id="q20" data-ch="20">
   <span class="q-n mono">20</span>
   <span class="q-t">Added more people to a decision so nobody could be blamed <span class="q-read mono">Ch. 20 · The Committee Blob</span></span>
   <span class="q-score" role="radiogroup" aria-label="Statement 20">
@@ -230,6 +230,7 @@
       <p class="t-count mono" id="count"><span class="draft">0 of 20 answered</span></p>
       <div class="meter" aria-hidden="true"><div id="needle"></div></div>
       <p class="t-level" id="level">&nbsp;</p>
+      <p class="t-skip" id="skip" hidden><span id="skip-n"></span> <button type="button" class="linkish" id="find"><span class="draft">Show me</span></button></p>
       <p class="actions"><button type="button" class="btn btn-line" id="reset"><span class="draft">Start over</span></button></p>
     </aside>
   </div>
@@ -239,6 +240,7 @@
   <div class="wrap narrow">
     <h2 class="sc-head">Your Results</h2>
     <p>Add up your score. The maximum is 40.</p>
+    <p class="basis small" id="basis" hidden></p>
     <ol class="bands"><li class="band" data-lo="0" data-hi="4"><span class="mono">0–4</span><b>A Good One</b><span>Ordinary, quietly excellent, easy to overlook (that’s a field mark). Read Chapter 21, then teach someone what you know. Unless one of those points is a 2. A single 2 is still a creature, whatever the total, so read its chapter first.</span></li><li class="band" data-lo="5" data-hi="10"><span class="mono">5–10</span><b>Doofus</b><span>A normal human with a few habits to tune. Read “If This Is You” for anything you scored a 2.</span></li><li class="band" data-lo="11" data-hi="18"><span class="mono">11–18</span><b>Numbskull</b><span>The Dimension has started to rub off. Pick the item that stung most to write down and read its chapter.</span></li><li class="band" data-lo="19" data-hi="26"><span class="mono">19–26</span><b>Stinker</b><span>You’re probably under a lot of pressure. Start with one 2, turn it into a 0 this month, then pick the next.</span></li><li class="band" data-lo="27" data-hi="34"><span class="mono">27–34</span><b>Jerkface</b><span>The habitat may be shaping you more than you realize. Read Chapter 19, where the habitat is the real creature, then talk with someone you trust.</span></li><li class="band" data-lo="35" data-hi="40"><span class="mono">35–40</span><b>Full Butthead</b><span>If someone gave you this book, they still believe in you. If you bought it yourself, so do you. Nobody collects this many 2s alone, so some of this is the habitat talking. Pick the 2 that costs other people the most, read its “If This Is You,” and make it a 0 this month.</span></li></ol>
     <div id="mine" class="mine" hidden>
       <h3 class="sc"><span class="draft">Your creatures</span></h3>
@@ -272,14 +274,26 @@
       answered++; var s = +v.value; total += s;
       if (s === 2) twos.push(it); if (s === 1) ones.push(it);
     });
+    var lastDone = -1, skipped = [];
+    DATA.items.forEach(function (it, i) { if (form.querySelector('input[name=q' + it.n + ']:checked')) lastDone = i; });
+    DATA.items.forEach(function (it, i) {
+      var done = !!form.querySelector('input[name=q' + it.n + ']:checked');
+      var row = $('q' + it.n);
+      if (!done && i < lastDone) skipped.push(it.n);
+      row.classList.toggle('missed', !done && i < lastDone);
+    });
     $('total').textContent = total;
     $('count').textContent = answered + ' of 20 answered';
     $('needle').style.left = (total / 40 * 100) + '%';
-    var bi = band(total);
-    document.querySelectorAll('.band').forEach(function (el, i) { el.classList.toggle('is-me', answered === 20 && i === bi); });
-    $('level').textContent = answered === 20 ? DATA.bands[bi].level : (answered ? 'Keep going' : '\u00a0');
+    var bi = band(total), done = answered === 20;
+    document.querySelectorAll('.band').forEach(function (el, i) { el.classList.toggle('is-me', answered > 0 && i === bi); });
+    $('level').textContent = answered ? DATA.bands[bi].level + (done ? '' : ', so far') : ' ';
+    $('skip').hidden = !skipped.length;
+    $('skip-n').textContent = skipped.length === 1 ? 'You skipped number ' + skipped[0] + '.' : 'You skipped ' + skipped.length + ' (numbers ' + skipped.join(', ') + ').';
+    $('basis').hidden = done || !answered;
+    $('basis').textContent = 'Based on ' + answered + ' of 20 answers so far. Any you leave blank count as 0, never.';
     var mine = $('mine'), list = $('mine-list');
-    if (answered === 20 && (twos.length || ones.length)) {
+    if (answered && (twos.length || ones.length)) {
       list.textContent = '';
       [['Strong match', twos], ['Moderate match', ones]].forEach(function (g) {
         if (!g[1].length) return;
@@ -292,6 +306,13 @@
     } else { mine.hidden = true; }
   }
   form.addEventListener('change', update);
+  $('find').addEventListener('click', function () {
+    var first = form.querySelector('.q.missed');
+    if (!first) return;
+    first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    first.classList.remove('flash'); void first.offsetWidth; first.classList.add('flash');
+    var r = first.querySelector('input'); if (r) r.focus({ preventScroll: true });
+  });
   $('reset').addEventListener('click', function () { form.reset(); update(); window.scrollTo({ top: form.offsetTop - 80, behavior: 'smooth' }); });
   update();
 
