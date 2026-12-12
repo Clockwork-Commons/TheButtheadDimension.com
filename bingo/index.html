@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WnSEhLsVPukhNQdgXF7cnVCl2Yn84E60RuqwxhkKmYQ='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Butthead Bingo · The Butthead Dimension</title>
+<meta name="claude:search" content="The site for The Butthead Dimension, a satirical field guide to bad coworkers narrated by Glenn Widdershins. Covers, editions, the Playground Scale, and a Chat with Glenn page to paste into an AI assistant. Cream paper, field-guide green, and Gruff the goat.">
+<meta name="description" content="Play Butthead Bingo from The Butthead Dimension: tap the squares in your next meeting. Every new card is shuffled.">
+<meta property="og:title" content="Butthead Bingo · The Butthead Dimension">
+<meta property="og:description" content="Play Butthead Bingo from The Butthead Dimension: tap the squares in your next meeting. Every new card is shuffled.">
+<meta property="og:image" content="https://thebuttheaddimension.com/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/peek-color.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="preview-bar">Private preview. Lines with a dotted underline are new site copy waiting for the editor; the rest is the book's own text.</div>
+<header class="masthead">
+  <div class="wrap mast">
+    <a class="brand" href="../index.html"><img src="../img/peek-color.svg" alt="" width="58" height="30"><span>The Butthead Dimension</span></a>
+    <nav aria-label="Site"><a href="../index.html">Home</a><a href="../read/index.html">Read it free</a><a href="../glenn/index.html">Meet Glenn</a><a href="../quiz/index.html">Am I the Butthead?</a><a href="../bingo/index.html" aria-current="page">Butthead Bingo</a><a href="../naturalists/index.html">The Naturalists</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head"><div class="wrap narrow center">
+  <p class="kicker sc"><span class="draft">Appendix B, playable</span></p>
+  <h1>Butthead Bingo</h1>
+  <p class="dek">The game nobody wants to win</p>
+</div></section>
+<section class="sheet" id="bingo">
+  <div class="wrap">
+    <div class="narrow center"><p>Take this page to your next meeting, all-hands, or status review. Mark a square whenever you spot it. Five in a row means you’re in the Butthead Dimension. Shouting “BINGO!” is optional but therapeutic. A full card means please turn to Chapter 24.</p></div>
+    <p class="center small" id="card-name"><span class="draft">This is the card from the book.</span></p>
+    <div class="bingo"><div class="b-head"><span class="bl">B</span><span class="bl">I</span><span class="bl">N</span><span class="bl">G</span><span class="bl">O</span></div><div class="b-grid"><button type="button" class="sq" aria-pressed="false">“Quick favor?”</button><button type="button" class="sq" aria-pressed="false">“Per my last email…”</button><button type="button" class="sq" aria-pressed="false">A meeting with no agenda</button><button type="button" class="sq" aria-pressed="false">“Let’s take this offline”</button><button type="button" class="sq" aria-pressed="false">@channel after 9 p.m.</button><button type="button" class="sq" aria-pressed="false">Someone says “Hmm” and nothing else</button><button type="button" class="sq" aria-pressed="false">The deadline moved and nobody was told</button><button type="button" class="sq" aria-pressed="false">“Certainly! Here’s a comprehensive overview…”</button><button type="button" class="sq" aria-pressed="false">“Looping in my manager for visibility”</button><button type="button" class="sq" aria-pressed="false">“Synergy,” said unironically</button><button type="button" class="sq" aria-pressed="false">The date is “locked in stone”</button><button type="button" class="sq" aria-pressed="false">A decided decision gets reopened</button><button type="button" class="sq free" aria-pressed="true"><img src="../img/peek-color.svg" alt="" width="86" height="45"><span>Goat sighting</span><small>FREE SPACE</small></button><button type="button" class="sq" aria-pressed="false">“Can-do attitude!”</button><button type="button" class="sq" aria-pressed="false">A status report that’s green-ish</button><button type="button" class="sq" aria-pressed="false">“I was up all night”</button><button type="button" class="sq" aria-pressed="false">Nobody knows who decides</button><button type="button" class="sq" aria-pressed="false">FINAL_​FINAL_​v3_​USE_​THIS_​ONE.xlsx</button><button type="button" class="sq" aria-pressed="false">The fridge hums ominously</button><button type="button" class="sq" aria-pressed="false">“Should we form a subcommittee?”</button><button type="button" class="sq" aria-pressed="false">“My gut says…”</button><button type="button" class="sq" aria-pressed="false">A reorg announced at an all-hands</button><button type="button" class="sq" aria-pressed="false">“I’ll get back to you”</button><button type="button" class="sq" aria-pressed="false">A recurring meeting from 2021</button><button type="button" class="sq" aria-pressed="false">“Next steps TBD”</button></div></div>
+    <p class="bonus center"><b>Bonus squares</b> (for advanced players): Someone schedules a meeting to plan a meeting · A one-on-one is canceled for the third week in a row · The CEO attends as a black square · Someone replies “Same.” to two hundred people</p>
+    <p class="actions center-row"><button type="button" class="btn btn-line" id="bingo-new"><span class="draft">New card</span></button>
+      <a class="btn btn-solid" href="../printables/index.html"><span class="draft">Print cards for the meeting</span></a></p>
+    <p class="small center"><span class="draft">Every new card is shuffled, with the bonus squares mixed in. Nothing you tap leaves this page.</span></p>
+    <p id="bingo-msg" class="bingo-msg center" role="status" aria-live="polite"></p>
+  </div>
+</section>
+<dialog id="bingo-pop" class="bingo-pop" aria-labelledby="pop-h">
+  <div class="pop-hoofs" aria-hidden="true"></div>
+  <img src="../img/peek-color.svg" alt="" width="172" height="90">
+  <p class="pop-h" id="pop-h"></p>
+  <p class="pop-sub" id="pop-sub"></p>
+  <p class="actions center-row"><button type="button" class="btn btn-solid" id="pop-keep"><span class="draft">Keep playing</span></button>
+    <button type="button" class="btn btn-line" id="pop-new"><span class="draft">New card</span></button></p>
+</dialog>
+<script>
+{
+  var POOL = ["\u201cQuick favor?\u201d", "\u201cPer my last email\u2026\u201d", "A meeting with no agenda", "\u201cLet\u2019s take this offline\u201d", "@channel after 9 p.m.", "Someone says \u201cHmm\u201d and nothing else", "The deadline moved and nobody was told", "\u201cCertainly! Here\u2019s a comprehensive overview\u2026\u201d", "\u201cLooping in my manager for visibility\u201d", "\u201cSynergy,\u201d said unironically", "The date is \u201clocked in stone\u201d", "A decided decision gets reopened", "\u201cCan-do attitude!\u201d", "A status report that\u2019s green-ish", "\u201cI was up all night\u201d", "Nobody knows who decides", "FINAL_\u200bFINAL_\u200bv3_\u200bUSE_\u200bTHIS_\u200bONE.xlsx", "The fridge hums ominously", "\u201cShould we form a subcommittee?\u201d", "\u201cMy gut says\u2026\u201d", "A reorg announced at an all-hands", "\u201cI\u2019ll get back to you\u201d", "A recurring meeting from 2021", "\u201cNext steps TBD\u201d", "Someone schedules a meeting to plan a meeting", "A one-on-one is canceled for the third week in a row", "The CEO attends as a black square", "Someone replies \u201cSame.\u201d to two hundred people"], BOOK = ["\u201cQuick favor?\u201d", "\u201cPer my last email\u2026\u201d", "A meeting with no agenda", "\u201cLet\u2019s take this offline\u201d", "@channel after 9 p.m.", "Someone says \u201cHmm\u201d and nothing else", "The deadline moved and nobody was told", "\u201cCertainly! Here\u2019s a comprehensive overview\u2026\u201d", "\u201cLooping in my manager for visibility\u201d", "\u201cSynergy,\u201d said unironically", "The date is \u201clocked in stone\u201d", "A decided decision gets reopened", "\u201cCan-do attitude!\u201d", "A status report that\u2019s green-ish", "\u201cI was up all night\u201d", "Nobody knows who decides", "FINAL_\u200bFINAL_\u200bv3_\u200bUSE_\u200bTHIS_\u200bONE.xlsx", "The fridge hums ominously", "\u201cShould we form a subcommittee?\u201d", "\u201cMy gut says\u2026\u201d", "A reorg announced at an all-hands", "\u201cI\u2019ll get back to you\u201d", "A recurring meeting from 2021", "\u201cNext steps TBD\u201d"], SAY = {"bingo": "BINGO!", "bingo_sub": "You\u2019re in the Butthead Dimension.", "more": "Another line!", "full": "A full card.", "full_sub": "Please turn to Chapter 24."};
+  var $ = function (id) { return document.getElementById(id); };
+  var squares = Array.prototype.slice.call(document.querySelectorAll('.bingo .sq'));
+  var LINES = [];
+  for (var r = 0; r < 5; r++) LINES.push([0,1,2,3,4].map(function (c) { return r * 5 + c; }));
+  for (var c = 0; c < 5; c++) LINES.push([0,1,2,3,4].map(function (r) { return r * 5 + c; }));
+  LINES.push([0,6,12,18,24]); LINES.push([4,8,12,16,20]);
+  var lastLines = 0, wasFull = false;
+  function state() {
+    var on = squares.map(function (s) { return s.getAttribute('aria-pressed') === 'true'; });
+    var won = LINES.filter(function (l) { return l.every(function (i) { return on[i]; }); });
+    return { won: won, full: on.every(Boolean) };
+  }
+  function announce(h, sub) {
+    $('pop-h').textContent = h; $('pop-sub').textContent = sub;
+    var hoofs = document.querySelector('.pop-hoofs'); hoofs.textContent = '';
+    for (var i = 0; i < 14; i++) {
+      var f = document.createElement('img'); f.src = '../img/hoofprint.svg'; f.alt = '';
+      f.style.left = (4 + Math.random() * 88) + '%'; f.style.animationDelay = (Math.random() * 0.6).toFixed(2) + 's';
+      f.style.transform = 'rotate(' + Math.round(Math.random() * 360) + 'deg)';
+      hoofs.appendChild(f);
+    }
+    var pop = $('bingo-pop');
+    if (pop.showModal && !pop.open) pop.showModal();
+    $('pop-keep').focus();
+  }
+  function check() {
+    var st = state(), m = $('bingo-msg');
+    var inWin = {};
+    st.won.forEach(function (l) { l.forEach(function (i) { inWin[i] = true; }); });
+    squares.forEach(function (s, i) { s.classList.toggle('win', !!inWin[i]); });
+    m.textContent = st.full ? SAY.full + ' ' + SAY.full_sub : st.won.length ? SAY.bingo + ' ' + SAY.bingo_sub : '';
+    if (st.full && !wasFull) announce(SAY.full, SAY.full_sub);
+    else if (st.won.length > lastLines) announce(lastLines ? SAY.more : SAY.bingo, SAY.bingo_sub);
+    lastLines = st.won.length; wasFull = st.full;
+  }
+  function deal(cells) {
+    var k = 0;
+    squares.forEach(function (s) {
+      if (s.classList.contains('free')) return;
+      s.innerHTML = cells[k++]; s.setAttribute('aria-pressed', 'false');
+    });
+    lastLines = 0; wasFull = false; check();
+  }
+  function shuffled() {
+    var a = POOL.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var buf = new Uint32Array(1); crypto.getRandomValues(buf);
+      var j = buf[0] % (i + 1), t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a.slice(0, 24);
+  }
+  function newCard() {
+    var pop = $('bingo-pop'); if (pop.open) pop.close();
+    var grid = document.querySelector('.bingo'); grid.classList.remove('dealt'); void grid.offsetWidth; grid.classList.add('dealt');
+    deal(shuffled());
+    $('card-name').textContent = "A freshly shuffled card.";
+  }
+  squares.forEach(function (s) {
+    s.addEventListener('click', function () { if (s.classList.contains('free')) return; s.setAttribute('aria-pressed', s.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); check(); });
+  });
+  $('bingo-new').addEventListener('click', newCard);
+  $('pop-new').addEventListener('click', newCard);
+  $('pop-keep').addEventListener('click', function () { $('bingo-pop').close(); });
+  $('bingo-pop').addEventListener('click', function (e) { if (e.target === e.currentTarget) e.currentTarget.close(); });
+  check();
+}
+</script>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="imprint">
+      <a href="https://clockworkcommons.com"><img src="../img/cc-glyph.svg" alt="Clockwork Commons" width="44" height="45"></a>
+      <p>Published by <a href="https://clockworkcommons.com">Clockwork Commons</a>.<br>Made by people and machines. Free to share.</p>
+    </div>
+    <div class="fine">
+      <p>The text and illustrations of <i>The Butthead Dimension</i> are licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The Clockwork Commons name and device are not covered by that license.</p>
+      <p>Found an error? <a href="mailto:info@clockworkcommons.com">Info@ClockworkCommons.com</a> · Write to Glenn: <a href="mailto:glenn@glennwiddershins.com">Glenn@GlennWiddershins.com</a></p>
+      <p>This site sets no cookies and uses no trackers. · <a href="../printables/index.html">Printables</a> · <a href="../society/index.html">The Golden Gruff Society</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

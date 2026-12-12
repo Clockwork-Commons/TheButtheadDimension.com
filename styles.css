@@ -349,3 +349,22 @@ p, li, dd { text-wrap: pretty; }
 @media (max-width: 40rem) { .ed-pic { height: 13rem; } .editions { gap: 1.2rem; } }
 .checksum code { font: 0.78rem/1.5 'Courier Prime', monospace; overflow-wrap: anywhere; color: var(--quiet); }
 .gift-scrubbed { color: var(--ox); }
+/* Butthead Bingo, its own page */
+.b-grid .sq.win { background: radial-gradient(circle, rgba(90,28,34,0.42) 0 58%, transparent 60%), var(--gilt-lt); }
+.b-grid .sq.free.win { background: var(--gilt); }
+.bingo.dealt .sq:not(.free) { animation: deal 0.45s ease-out both; }
+.bingo.dealt .sq:nth-child(5n+2) { animation-delay: 0.04s; } .bingo.dealt .sq:nth-child(5n+3) { animation-delay: 0.08s; }
+.bingo.dealt .sq:nth-child(5n+4) { animation-delay: 0.12s; } .bingo.dealt .sq:nth-child(5n) { animation-delay: 0.16s; }
+@keyframes deal { from { opacity: 0; transform: rotateY(80deg); } to { opacity: 1; transform: none; } }
+.bingo-pop { border: 3px double var(--green); background: #fffdf6; color: var(--ink); padding: 2rem 2.4rem 1.6rem; text-align: center; max-width: min(28rem, 92vw); box-shadow: 0 18px 50px rgba(29,36,32,0.35); overflow: hidden; }
+.bingo-pop::backdrop { background: rgba(29,36,32,0.55); }
+.bingo-pop[open] { animation: pop 0.45s cubic-bezier(.2,1.4,.4,1) both; }
+@keyframes pop { from { transform: scale(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
+.bingo-pop > img { width: 9rem; height: auto; margin: 0 auto 0.4rem; display: block; position: relative; z-index: 1; }
+.pop-h { font: 3.2rem/1 'Caslon Display', serif; color: var(--ox); margin: 0.2rem 0 0.4rem; letter-spacing: 0.04em; position: relative; z-index: 1; }
+.pop-sub { font: italic 1.25rem 'Fell', 'Caslon', serif; margin: 0 0 1.2rem; position: relative; z-index: 1; }
+.bingo-pop .actions { position: relative; z-index: 1; }
+.pop-hoofs { position: absolute; inset: 0; pointer-events: none; }
+.pop-hoofs img { position: absolute; top: -2rem; width: 1.6rem; opacity: 0.55; animation: hoof 1.6s ease-in both; }
+@keyframes hoof { from { top: -2rem; opacity: 0.7; } to { top: 105%; opacity: 0.15; } }
+@media (prefers-reduced-motion: reduce) { .bingo.dealt .sq, .bingo-pop[open], .pop-hoofs img { animation: none !important; } .pop-hoofs { display: none; } }

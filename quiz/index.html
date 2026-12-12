@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/fPF7I49qfdHU9vx9WinPd99IBQga32i3XkqOcR3M50='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3clnFUFrgYF63eNS1fUhMThfSalBG6madDqISeAtV7Q='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Am I the Butthead? · The Butthead Dimension</title>
 <meta name="claude:search" content="The site for The Butthead Dimension, a satirical field guide to bad coworkers narrated by Glenn Widdershins. Covers, editions, the Playground Scale, and a Chat with Glenn page to paste into an AI assistant. Cream paper, field-guide green, and Gruff the goat.">
@@ -22,7 +22,7 @@
 <header class="masthead">
   <div class="wrap mast">
     <a class="brand" href="../index.html"><img src="../img/peek-color.svg" alt="" width="58" height="30"><span>The Butthead Dimension</span></a>
-    <nav aria-label="Site"><a href="../index.html">Home</a><a href="../read/index.html">Read it free</a><a href="../glenn/index.html">Meet Glenn</a><a href="../quiz/index.html" aria-current="page">Am I the Butthead?</a><a href="../naturalists/index.html">The Naturalists</a></nav>
+    <nav aria-label="Site"><a href="../index.html">Home</a><a href="../read/index.html">Read it free</a><a href="../glenn/index.html">Meet Glenn</a><a href="../quiz/index.html" aria-current="page">Am I the Butthead?</a><a href="../bingo/index.html">Butthead Bingo</a><a href="../naturalists/index.html">The Naturalists</a></nav>
   </div>
 </header>
 <main id="main">
@@ -249,16 +249,11 @@
   </div>
 </section>
 
-<section class="sheet" id="bingo">
-  <div class="wrap">
+<section class="sheet tint" id="bingo">
+  <div class="wrap narrow center">
     <h2 class="sc-head center">Butthead Bingo</h2>
     <p class="dek center">The game nobody wants to win</p>
-    <div class="narrow center"><p>Take this page to your next meeting, all-hands, or status review. Mark a square whenever you spot it. Five in a row means you’re in the Butthead Dimension. Shouting “BINGO!” is optional but therapeutic. A full card means please turn to Chapter 24.</p></div>
-    <div class="bingo"><div class="b-head"><span class="bl">B</span><span class="bl">I</span><span class="bl">N</span><span class="bl">G</span><span class="bl">O</span></div><div class="b-grid"><button type="button" class="sq" aria-pressed="false">“Quick favor?”</button><button type="button" class="sq" aria-pressed="false">“Per my last email…”</button><button type="button" class="sq" aria-pressed="false">A meeting with no agenda</button><button type="button" class="sq" aria-pressed="false">“Let’s take this offline”</button><button type="button" class="sq" aria-pressed="false">@channel after 9 p.m.</button><button type="button" class="sq" aria-pressed="false">Someone says “Hmm” and nothing else</button><button type="button" class="sq" aria-pressed="false">The deadline moved and nobody was told</button><button type="button" class="sq" aria-pressed="false">“Certainly! Here’s a comprehensive overview…”</button><button type="button" class="sq" aria-pressed="false">“Looping in my manager for visibility”</button><button type="button" class="sq" aria-pressed="false">“Synergy,” said unironically</button><button type="button" class="sq" aria-pressed="false">The date is “locked in stone”</button><button type="button" class="sq" aria-pressed="false">A decided decision gets reopened</button><button type="button" class="sq free" aria-pressed="true"><img src="../img/peek-color.svg" alt="" width="86" height="45"><span>Goat sighting</span><small>FREE SPACE</small></button><button type="button" class="sq" aria-pressed="false">“Can-do attitude!”</button><button type="button" class="sq" aria-pressed="false">A status report that’s green-ish</button><button type="button" class="sq" aria-pressed="false">“I was up all night”</button><button type="button" class="sq" aria-pressed="false">Nobody knows who decides</button><button type="button" class="sq" aria-pressed="false">FINAL_​FINAL_​v3_​USE_​THIS_​ONE.xlsx</button><button type="button" class="sq" aria-pressed="false">The fridge hums ominously</button><button type="button" class="sq" aria-pressed="false">“Should we form a subcommittee?”</button><button type="button" class="sq" aria-pressed="false">“My gut says…”</button><button type="button" class="sq" aria-pressed="false">A reorg announced at an all-hands</button><button type="button" class="sq" aria-pressed="false">“I’ll get back to you”</button><button type="button" class="sq" aria-pressed="false">A recurring meeting from 2021</button><button type="button" class="sq" aria-pressed="false">“Next steps TBD”</button></div></div>
-    <p class="bonus center"><b>Bonus squares</b> (for advanced players): Someone schedules a meeting to plan a meeting · A one-on-one is canceled for the third week in a row · The CEO attends as a black square · Someone replies “Same.” to two hundred people</p>
-    <p class="actions center-row"><button type="button" class="btn btn-line" id="bingo-clear"><span class="draft">Clear my card</span></button>
-      <a class="btn btn-solid" href="../printables/index.html"><span class="draft">Print cards for the meeting</span></a></p>
-    <p id="bingo-msg" class="bingo-msg center" role="status" aria-live="polite"></p>
+    <p class="actions center-row"><a class="btn btn-solid" href="../bingo/index.html"><span class="draft">Play Butthead Bingo</span></a></p>
   </div>
 </section>
 
@@ -300,23 +295,6 @@
   $('reset').addEventListener('click', function () { form.reset(); update(); window.scrollTo({ top: form.offsetTop - 80, behavior: 'smooth' }); });
   update();
 
-  var squares = Array.prototype.slice.call(document.querySelectorAll('.bingo .sq'));
-  function lines() {
-    var on = squares.map(function (s) { return s.getAttribute('aria-pressed') === 'true'; }), n = 0, L = [];
-    for (var r = 0; r < 5; r++) L.push([0,1,2,3,4].map(function (c) { return r * 5 + c; }));
-    for (var c = 0; c < 5; c++) L.push([0,1,2,3,4].map(function (r) { return r * 5 + c; }));
-    L.push([0,6,12,18,24]); L.push([4,8,12,16,20]);
-    L.forEach(function (l) { if (l.every(function (i) { return on[i]; })) n++; });
-    return { n: n, full: on.every(Boolean) };
-  }
-  function check() {
-    var r = lines(), m = $('bingo-msg');
-    m.textContent = r.full ? "A full card. Please turn to Chapter 24." : r.n ? "BINGO! You\u2019re in the Butthead Dimension." : '';
-  }
-  squares.forEach(function (s) {
-    s.addEventListener('click', function () { if (s.classList.contains('free')) return; s.setAttribute('aria-pressed', s.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); check(); });
-  });
-  $('bingo-clear').addEventListener('click', function () { squares.forEach(function (s) { if (!s.classList.contains('free')) s.setAttribute('aria-pressed', 'false'); }); check(); });
 }
 </script>
 
