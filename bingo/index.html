@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WnSEhLsVPukhNQdgXF7cnVCl2Yn84E60RuqwxhkKmYQ='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ENhd73iGG5LgYiJtJvl4Ln36oDnGxD85z0xKHvCfD4g='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Butthead Bingo · The Butthead Dimension</title>
 <meta name="claude:search" content="The site for The Butthead Dimension, a satirical field guide to bad coworkers narrated by Glenn Widdershins. Covers, editions, the Playground Scale, and a Chat with Glenn page to paste into an AI assistant. Cream paper, field-guide green, and Gruff the goat.">
@@ -46,15 +46,26 @@
 </section>
 <dialog id="bingo-pop" class="bingo-pop" aria-labelledby="pop-h">
   <div class="pop-hoofs" aria-hidden="true"></div>
-  <img src="../img/peek-color.svg" alt="" width="172" height="90">
-  <p class="pop-h" id="pop-h"></p>
-  <p class="pop-sub" id="pop-sub"></p>
-  <p class="actions center-row"><button type="button" class="btn btn-solid" id="pop-keep"><span class="draft">Keep playing</span></button>
-    <button type="button" class="btn btn-line" id="pop-new"><span class="draft">New card</span></button></p>
+  <div class="pop-line">
+    <img src="../img/peek-color.svg" alt="" width="172" height="90">
+    <p class="pop-h" id="pop-h"></p>
+    <p class="pop-sub" id="pop-sub"></p>
+    <p class="pop-actions"><button type="button" class="btn btn-solid pop-keep"><span class="draft">Keep playing</span></button>
+      <button type="button" class="btn btn-line pop-new"><span class="draft">New card</span></button></p>
+  </div>
+  <div class="pop-black" hidden>
+    <p class="pop-stamp"><span class="draft">Certified</span><br><span class="draft">Blackout</span></p>
+    <img src="../img/gold-gruff.svg" alt="" width="150" height="95" class="pop-gold">
+    <p class="pop-h"><span class="draft">BLACKOUT.</span></p>
+    <p class="pop-sub"><span class="draft">Every square. That wasn’t a meeting. That was a habitat.</span></p>
+    <p class="pop-form"><span class="draft">Dr. Slorpth has left you a form. Form HR-Exit-42 has one question:</span> <i><span class="draft">Where would you like to go?</span></i></p>
+    <p class="pop-actions"><a class="btn btn-solid" href="../read/index.html"><span class="draft">Turn to Chapter 24</span></a>
+      <button type="button" class="btn btn-line pop-keep"><span class="draft">I saw nothing</span></button></p>
+  </div>
 </dialog>
 <script>
 {
-  var POOL = ["\u201cQuick favor?\u201d", "\u201cPer my last email\u2026\u201d", "A meeting with no agenda", "\u201cLet\u2019s take this offline\u201d", "@channel after 9 p.m.", "Someone says \u201cHmm\u201d and nothing else", "The deadline moved and nobody was told", "\u201cCertainly! Here\u2019s a comprehensive overview\u2026\u201d", "\u201cLooping in my manager for visibility\u201d", "\u201cSynergy,\u201d said unironically", "The date is \u201clocked in stone\u201d", "A decided decision gets reopened", "\u201cCan-do attitude!\u201d", "A status report that\u2019s green-ish", "\u201cI was up all night\u201d", "Nobody knows who decides", "FINAL_\u200bFINAL_\u200bv3_\u200bUSE_\u200bTHIS_\u200bONE.xlsx", "The fridge hums ominously", "\u201cShould we form a subcommittee?\u201d", "\u201cMy gut says\u2026\u201d", "A reorg announced at an all-hands", "\u201cI\u2019ll get back to you\u201d", "A recurring meeting from 2021", "\u201cNext steps TBD\u201d", "Someone schedules a meeting to plan a meeting", "A one-on-one is canceled for the third week in a row", "The CEO attends as a black square", "Someone replies \u201cSame.\u201d to two hundred people"], BOOK = ["\u201cQuick favor?\u201d", "\u201cPer my last email\u2026\u201d", "A meeting with no agenda", "\u201cLet\u2019s take this offline\u201d", "@channel after 9 p.m.", "Someone says \u201cHmm\u201d and nothing else", "The deadline moved and nobody was told", "\u201cCertainly! Here\u2019s a comprehensive overview\u2026\u201d", "\u201cLooping in my manager for visibility\u201d", "\u201cSynergy,\u201d said unironically", "The date is \u201clocked in stone\u201d", "A decided decision gets reopened", "\u201cCan-do attitude!\u201d", "A status report that\u2019s green-ish", "\u201cI was up all night\u201d", "Nobody knows who decides", "FINAL_\u200bFINAL_\u200bv3_\u200bUSE_\u200bTHIS_\u200bONE.xlsx", "The fridge hums ominously", "\u201cShould we form a subcommittee?\u201d", "\u201cMy gut says\u2026\u201d", "A reorg announced at an all-hands", "\u201cI\u2019ll get back to you\u201d", "A recurring meeting from 2021", "\u201cNext steps TBD\u201d"], SAY = {"bingo": "BINGO!", "bingo_sub": "You\u2019re in the Butthead Dimension.", "more": "Another line!", "full": "A full card.", "full_sub": "Please turn to Chapter 24."};
+  var POOL = ["\u201cQuick favor?\u201d", "\u201cPer my last email\u2026\u201d", "A meeting with no agenda", "\u201cLet\u2019s take this offline\u201d", "@channel after 9 p.m.", "Someone says \u201cHmm\u201d and nothing else", "The deadline moved and nobody was told", "\u201cCertainly! Here\u2019s a comprehensive overview\u2026\u201d", "\u201cLooping in my manager for visibility\u201d", "\u201cSynergy,\u201d said unironically", "The date is \u201clocked in stone\u201d", "A decided decision gets reopened", "\u201cCan-do attitude!\u201d", "A status report that\u2019s green-ish", "\u201cI was up all night\u201d", "Nobody knows who decides", "FINAL_\u200bFINAL_\u200bv3_\u200bUSE_\u200bTHIS_\u200bONE.xlsx", "The fridge hums ominously", "\u201cShould we form a subcommittee?\u201d", "\u201cMy gut says\u2026\u201d", "A reorg announced at an all-hands", "\u201cI\u2019ll get back to you\u201d", "A recurring meeting from 2021", "\u201cNext steps TBD\u201d", "Someone schedules a meeting to plan a meeting", "A one-on-one is canceled for the third week in a row", "The CEO attends as a black square", "Someone replies \u201cSame.\u201d to two hundred people"], BOOK = ["\u201cQuick favor?\u201d", "\u201cPer my last email\u2026\u201d", "A meeting with no agenda", "\u201cLet\u2019s take this offline\u201d", "@channel after 9 p.m.", "Someone says \u201cHmm\u201d and nothing else", "The deadline moved and nobody was told", "\u201cCertainly! Here\u2019s a comprehensive overview\u2026\u201d", "\u201cLooping in my manager for visibility\u201d", "\u201cSynergy,\u201d said unironically", "The date is \u201clocked in stone\u201d", "A decided decision gets reopened", "\u201cCan-do attitude!\u201d", "A status report that\u2019s green-ish", "\u201cI was up all night\u201d", "Nobody knows who decides", "FINAL_\u200bFINAL_\u200bv3_\u200bUSE_\u200bTHIS_\u200bONE.xlsx", "The fridge hums ominously", "\u201cShould we form a subcommittee?\u201d", "\u201cMy gut says\u2026\u201d", "A reorg announced at an all-hands", "\u201cI\u2019ll get back to you\u201d", "A recurring meeting from 2021", "\u201cNext steps TBD\u201d"], SAY = {"bingo": "BINGO!", "bingo_sub": "You\u2019re in the Butthead Dimension.", "more": "Another line!", "full": "BLACKOUT.", "full_sub": "Please turn to Chapter 24."};
   var $ = function (id) { return document.getElementById(id); };
   var squares = Array.prototype.slice.call(document.querySelectorAll('.bingo .sq'));
   var LINES = [];
@@ -67,18 +78,22 @@
     var won = LINES.filter(function (l) { return l.every(function (i) { return on[i]; }); });
     return { won: won, full: on.every(Boolean) };
   }
-  function announce(h, sub) {
-    $('pop-h').textContent = h; $('pop-sub').textContent = sub;
+  function announce(h, sub, black) {
+    var pop = $('bingo-pop');
+    pop.classList.toggle('is-black', !!black);
+    pop.querySelector('.pop-line').hidden = !!black;
+    pop.querySelector('.pop-black').hidden = !black;
+    if (!black) { $('pop-h').textContent = h; $('pop-sub').textContent = sub; }
     var hoofs = document.querySelector('.pop-hoofs'); hoofs.textContent = '';
-    for (var i = 0; i < 14; i++) {
+    for (var i = 0; i < (black ? 40 : 14); i++) {
       var f = document.createElement('img'); f.src = '../img/hoofprint.svg'; f.alt = '';
       f.style.left = (4 + Math.random() * 88) + '%'; f.style.animationDelay = (Math.random() * 0.6).toFixed(2) + 's';
       f.style.transform = 'rotate(' + Math.round(Math.random() * 360) + 'deg)';
       hoofs.appendChild(f);
     }
-    var pop = $('bingo-pop');
-    if (pop.showModal && !pop.open) pop.showModal();
-    $('pop-keep').focus();
+    if (pop.open) pop.close();
+    if (pop.showModal) pop.showModal();
+    pop.querySelector((black ? '.pop-black' : '.pop-line') + ' .pop-keep').focus();
   }
   function check() {
     var st = state(), m = $('bingo-msg');
@@ -86,7 +101,7 @@
     st.won.forEach(function (l) { l.forEach(function (i) { inWin[i] = true; }); });
     squares.forEach(function (s, i) { s.classList.toggle('win', !!inWin[i]); });
     m.textContent = st.full ? SAY.full + ' ' + SAY.full_sub : st.won.length ? SAY.bingo + ' ' + SAY.bingo_sub : '';
-    if (st.full && !wasFull) announce(SAY.full, SAY.full_sub);
+    if (st.full && !wasFull) announce('', '', true);
     else if (st.won.length > lastLines) announce(lastLines ? SAY.more : SAY.bingo, SAY.bingo_sub);
     lastLines = st.won.length; wasFull = st.full;
   }
@@ -116,8 +131,8 @@
     s.addEventListener('click', function () { if (s.classList.contains('free')) return; s.setAttribute('aria-pressed', s.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); check(); });
   });
   $('bingo-new').addEventListener('click', newCard);
-  $('pop-new').addEventListener('click', newCard);
-  $('pop-keep').addEventListener('click', function () { $('bingo-pop').close(); });
+  document.querySelectorAll('.pop-new').forEach(function (b) { b.addEventListener('click', newCard); });
+  document.querySelectorAll('.pop-keep').forEach(function (b) { b.addEventListener('click', function () { $('bingo-pop').close(); }); });
   $('bingo-pop').addEventListener('click', function (e) { if (e.target === e.currentTarget) e.currentTarget.close(); });
   check();
 }
