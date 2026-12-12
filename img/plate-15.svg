@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="plate-art" viewBox="0 0 300 330" role="img" aria-label="Plate: A smug hippo head wearing a necktie, pinned">
+<defs><pattern id="pc15Lines" width="6" height="5.2" patternUnits="userSpaceOnUse"><line x1="0" y1="2.6" x2="6" y2="2.6" stroke="#9c8a62" stroke-width="0.4"></line></pattern>
+<clipPath id="pc15Oval"><ellipse cx="150" cy="165" rx="138" ry="158"></ellipse></clipPath></defs>
+<g clip-path="url(#pc15Oval)"><rect x="0" y="0" width="300" height="330" fill="#fffdf6"></rect><rect x="0" y="0" width="300" height="330" fill="url(#pc15Lines)"></rect>
+<g transform="translate(-4.17 48.78) scale(2.0556)"><defs>
+<pattern id="pc15Hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3" stroke="#1b1b1b" stroke-width="0.6"></line></pattern>
+<pattern id="pc15HatchLight" width="5.699999999999999" height="5.699999999999999" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5.699999999999999" stroke="#1b1b1b" stroke-width="0.45"></line></pattern>
+<clipPath id="pc15ShadeClip" clipPathUnits="objectBoundingBox"><path clip-rule="evenodd" d="M-0.2 -0.2 H1.2 V1.2 H-0.2 Z M-0.39999999999999997 0.24 A0.7 0.64 0 1 0 1 0.24 A0.7 0.64 0 1 0 -0.39999999999999997 0.24 Z"></path></clipPath>
+</defs><g stroke="#1b1b1b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M66 82 L75 89 L84 82 L84 86 L75 92 L66 86 Z" fill="#f6f1e3" stroke-width="1.1"></path>
+<path d="M71.5 88 L78.5 88 L82.5 99 L75 106 L67.5 99 Z" fill="#b3362e"></path>
+<path d="M70.6 92 L80.4 97 M69.4 97 L81.6 103" fill="none" stroke="#1b1b1b" stroke-width="0.7"></path>
+<path d="M70.5 82.5 L79.5 82.5 L78.5 88.5 L71.5 88.5 Z" fill="#b3362e" stroke-width="1.1"></path>
+<circle cx="53" cy="18" r="6" fill="#a39bab"></circle><circle cx="53" cy="18.4" r="2.6" fill="#716a7c" stroke="none"></circle>
+<circle cx="97" cy="18" r="6" fill="#a39bab"></circle><circle cx="97" cy="18.4" r="2.6" fill="#716a7c" stroke="none"></circle>
+<path d="M50 30 C50 14 100 14 100 30 L100 44 C112 48 116 62 110 74 C104 86 46 86 40 74 C34 62 38 48 50 44 Z" fill="#a39bab"></path><path d="M50 30 C50 14 100 14 100 30 L100 44 C112 48 116 62 110 74 C104 86 46 86 40 74 C34 62 38 48 50 44 Z" fill="url(#pc15Hatch)" clip-path="url(#pc15ShadeClip)" stroke="none"></path>
+<path d="M66 15.4 C69 11.6 75 10.8 80 12.8" fill="none" stroke-width="1"></path>
+<path d="M59 31.6 A4 4 0 0 0 67 31.6 Z" fill="#f6f1e3" stroke-width="1"></path><circle cx="63" cy="32.6" r="1.9" fill="#1b1b1b" stroke="none"></circle>
+<path d="M83 31.6 A4 4 0 0 0 91 31.6 Z" fill="#f6f1e3" stroke-width="1"></path><circle cx="87" cy="32.6" r="1.9" fill="#1b1b1b" stroke="none"></circle>
+<path d="M58 31.6 L68 31.6 M82 31.6 L92 31.6" fill="none" stroke-width="1.8"></path>
+<ellipse cx="64" cy="57" rx="4.2" ry="2.6" fill="#716a7c" stroke="none"></ellipse>
+<ellipse cx="86" cy="57" rx="4.2" ry="2.6" fill="#716a7c" stroke="none"></ellipse>
+<path d="M57 71 C68 77 82 77 93 71" fill="none" stroke-width="1.4"></path>
+<path d="M89.6 68.4 C91.6 70 92.6 71.2 93 71" fill="none" stroke-width="1.2"></path>
+</g>
+<path d="M75.6 21.8 l4.6 3.8" fill="none" stroke="#b3b3b3" stroke-width="1.5" stroke-linecap="round"></path>
+<circle cx="75" cy="21" r="3.6" fill="#b3362e" stroke="#1b1b1b" stroke-width="0.9"></circle>
+<circle cx="73.9" cy="19.9" r="1.05" fill="#f3d6cf"></circle></g></g>
+<ellipse cx="150" cy="165" rx="138" ry="158" fill="none" stroke="#1b1b1b" stroke-width="2.2"></ellipse>
+<ellipse cx="150" cy="165" rx="132" ry="152" fill="none" stroke="#1b1b1b" stroke-width="0.8"></ellipse>
+</svg>

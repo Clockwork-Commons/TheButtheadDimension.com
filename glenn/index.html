@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meet Glenn Widdershins · The Butthead Dimension</title>
+<meta name="claude:search" content="The site for The Butthead Dimension, a satirical field guide to bad coworkers narrated by Glenn Widdershins. Covers, editions, the Playground Scale, and a Chat with Glenn page to paste into an AI assistant. Cream paper, field-guide green, and Gruff the goat.">
+<meta name="description" content="Glenn Widdershins, narrator of The Butthead Dimension, and Chat with Glenn: a page to hand to your own AI assistant.">
+<meta property="og:title" content="Meet Glenn Widdershins · The Butthead Dimension">
+<meta property="og:description" content="Glenn Widdershins, narrator of The Butthead Dimension, and Chat with Glenn: a page to hand to your own AI assistant.">
+<meta property="og:image" content="https://thebuttheaddimension.com/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/peek-color.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="preview-bar">Private preview. Lines with a dotted underline are new site copy waiting for the editor; the rest is the book's own text.</div>
+<header class="masthead">
+  <div class="wrap mast">
+    <a class="brand" href="../index.html"><img src="../img/peek-color.svg" alt="" width="58" height="30"><span>The Butthead Dimension</span></a>
+    <nav aria-label="Site"><a href="../index.html">Home</a><a href="../read/index.html">Read it free</a><a href="../glenn/index.html" aria-current="page">Meet Glenn</a><a href="../quiz/index.html">Am I the Butthead?</a><a href="../naturalists/index.html">The Naturalists</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head">
+  <div class="wrap narrow">
+    <p class="kicker sc">GlennWiddershins.com</p>
+    <h1>Meet Glenn</h1>
+  </div>
+</section>
+<section class="sheet">
+  <div class="wrap narrow glenn">
+    <img class="peek" src="../img/peek-color.svg" alt="Gruff peeking over the edge of the page." width="172" height="90">
+    <h2 class="sc-head">About the Author</h2>
+    <p><strong>Glenn Widdershins</strong> (two Ns) has spent more years than legally recommended in the cubicle wastelands of the Butthead Dimension. Armed with a clipboard, a half-empty coffee mug, and a questionable Wi-Fi connection, he has documented its creatures with the patience of a naturalist and the resignation of a mid-level analyst.</p>
+<p>Along the way, Glenn has held a variety of real jobs, including:</p>
+<ul class="jobs"><li>Assistant to the Assistant Vice Manager of Paperwork Flow</li><li>Interim Head of Meeting Scheduling for the Committee on Meetings</li><li>Junior Associate of Goat Badge Compliance</li><li>Team Lead, Quadrant 7 (Micromanager, reformed)</li><li>Founder of the Boring Award (never a winner; Jaya has two)</li></ul>
+<p>His last name means “in the opposite direction.” He has been going the other way his entire career.</p>
+<p>Glenn’s hobbies include taking turns refilling the coffee pot, serving his quarter on the Floor 4 fridge, and retaking the self-diagnostic every six months. He currently lives in a doorway, somewhere between this dimension and the next, where he is holding the door open for you.</p>
+<p>It’s Wednesday there. It’s been Wednesday for a while now. He recommends it.</p>
+<p>Report a sighting to Glenn@GlennWiddershins.com. Read the whole field guide free at TheButtheadDimension.com, and find out how close you are to the top of the scale at AmITheButthead.com.</p>
+    <p class="note"><span class="draft">Glenn is a pen name and a character, not a real person, and not the editor.</span></p>
+    <p class="write">Write to Glenn: <a href="mailto:glenn@glennwiddershins.com">Glenn@GlennWiddershins.com</a></p>
+  </div>
+</section>
+<section class="sheet tint" id="chat">
+  <div class="wrap narrow">
+    <h2 class="sc-head">Chat with Glenn</h2>
+    <p><span class="draft">Glenn can’t answer every letter. But he wrote everything down.</span></p>
+    <p><span class="draft">Copy the page below into the AI assistant you already use, then tell it what’s going on at work. It answers as Glenn and points you to the creature, the chapter, and the passage worth reading, with a line to try and the Stare.</span></p>
+    <p class="actions"><button class="btn btn-solid" type="button" data-copy="ask.txt"><span class="draft">Copy the page</span></button>
+      <a class="btn btn-line" href="ask.txt"><span class="draft">Open it as plain text</span></a></p>
+    <p class="copied mono" role="status" hidden><span class="draft">Copied. Paste it into your assistant, then say what’s going on.</span></p>
+    <ul class="small">
+      <li><span class="draft">This page has no form. Nothing you type reaches us; it stays between you and your own assistant.</span></li>
+      <li><span class="draft">It answers from the book, which is satire with real advice inside. It isn’t a lawyer, a doctor, or HR.</span></li>
+      <li><span class="draft">Some things aren’t creatures. Harassment, discrimination, threats, retaliation, and anything about your safety, your pay, or the law: take the elevator. The book says how, in How to Use This Field Guide.</span></li>
+      <li><span class="draft">Gruff never speaks.</span></li>
+    </ul>
+  </div>
+</section>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    fetch(b.getAttribute('data-copy')).then(function (r) { return r.text(); }).then(function (t) {
+      return navigator.clipboard.writeText(t);
+    }).then(function () {
+      var s = document.querySelector('.copied'); if (s) s.hidden = false;
+    }).catch(function () { window.location.href = b.getAttribute('data-copy'); });
+  });
+});
+</script>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="imprint">
+      <a href="https://clockworkcommons.com"><img src="../img/cc-glyph.svg" alt="Clockwork Commons" width="44" height="45"></a>
+      <p>Published by <a href="https://clockworkcommons.com">Clockwork Commons</a>.<br>Made by people and machines. Free to share.</p>
+    </div>
+    <div class="fine">
+      <p>The text and illustrations of <i>The Butthead Dimension</i> are licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The Clockwork Commons name and device are not covered by that license.</p>
+      <p>Found an error? <a href="mailto:info@clockworkcommons.com">Info@ClockworkCommons.com</a> · Write to Glenn: <a href="mailto:glenn@glennwiddershins.com">Glenn@GlennWiddershins.com</a></p>
+      <p>This site sets no cookies and uses no trackers. · <a href="../printables/index.html">Printables</a> · <a href="../society/index.html">The Golden Gruff Society</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

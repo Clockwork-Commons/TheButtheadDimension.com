@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A gift for you · The Butthead Dimension</title>
+<meta name="claude:search" content="The site for The Butthead Dimension, a satirical field guide to bad coworkers narrated by Glenn Widdershins. Covers, editions, the Playground Scale, and a Chat with Glenn page to paste into an AI assistant. Cream paper, field-guide green, and Gruff the goat.">
+<meta name="description" content="Someone sent you The Butthead Dimension, a field guide to the worst coworkers in the multiverse. The whole book is free to read.">
+<meta property="og:title" content="A gift for you · The Butthead Dimension">
+<meta property="og:description" content="Someone sent you The Butthead Dimension, a field guide to the worst coworkers in the multiverse. The whole book is free to read.">
+<meta property="og:image" content="https://thebuttheaddimension.com/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/peek-color.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="preview-bar">Private preview. Lines with a dotted underline are new site copy waiting for the editor; the rest is the book's own text.</div>
+<header class="masthead">
+  <div class="wrap mast">
+    <a class="brand" href="../index.html"><img src="../img/peek-color.svg" alt="" width="58" height="30"><span>The Butthead Dimension</span></a>
+    <nav aria-label="Site"><a href="../index.html">Home</a><a href="../read/index.html">Read it free</a><a href="../glenn/index.html">Meet Glenn</a><a href="../quiz/index.html">Am I the Butthead?</a><a href="../naturalists/index.html">The Naturalists</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="sheet gift-open">
+  <div class="wrap narrow">
+    <div class="gift-card big" id="card">
+      <p class="gc-to" id="g-to" hidden></p>
+      <p class="gc-h">This Field Guide Was Given to You By</p>
+      <p class="gc-sign" id="g-sign">Signed: ______, because:</p>
+      <p class="gc-r" id="g-r"></p>
+      <p class="gc-chapter mono" id="g-ch" hidden></p>
+      <div id="g-note-wrap" hidden><p class="gc-note" id="g-note"></p><p class="gc-disclaim"><span class="draft">This note was written by the sender, not by Clockwork Commons.</span></p></div>
+    </div>
+    <h2 class="sc-head">A Note to the Recipient</h2>
+    <p>If you’re holding this book, one of two things is true. Either someone thinks you’re wonderful and wanted to make you laugh, or someone circled a chapter.</p><p>If it’s the second one, take a breath. You are not in trouble. Probably.</p><p>Everybody visits the Butthead Dimension. Good people, smart people, people with excellent posture. Everyone has had a week where they tossed someone a hot potato, sent a message at midnight, or dug a dead decision back out of its grave. The creatures in this book aren’t a different species. They’re what any of us turn into when we’re stressed, scared, rewarded for the wrong thing, or very, very busy.</p>
+    <p class="actions"><span class="btn btn-solid is-off"><span class="draft">Download your free copy (at release)</span></span><a class="btn btn-line" href="../read/index.html"><span class="draft">Read it online</span></a></p>
+    <p class="note"><span class="draft">Want it on paper? The printed editions:</span></p>
+    <p class="actions buy"><span class="btn btn-line is-off">Paperback · $19.99</span><span class="btn btn-line is-off">Hardcover · $29.99</span><span class="btn btn-line is-off">Penthouse Gift Edition · $99.99</span></p>
+    <p class="small"><a href="index.html"><span class="draft">Send a copy to someone yourself</span></a></p>
+  </div>
+</section>
+<script>
+{
+  var REASONS = ["You\u2019re one of the Good Ones, and you deserve a laugh.", "You got promoted. Congratulations, and sorry.", "You\u2019re leaving, and you\u2019ll need this where you\u2019re going.", "You\u2019re staying. So am I. Let\u2019s both read Chapter ___.", "No reason. Definitely no reason. Please see page ___."];
+  var CH = {"1": "The Over-Delegator", "2": "The Ping Vampire", "3": "The Reply-All Kraken", "4": "The Information Dragon", "5": "The Passive-Aggressive Prophet", "6": "The AI Slop Merchant", "7": "The Arsonist-Firefighter", "8": "The Micromanager from Dimension 9", "9": "The Seagull Manager", "10": "The Phantom Boss", "11": "The Feedback Fog Machine", "12": "The Deadline Illusionist", "13": "The Meeting Necromancer", "14": "The Chaos Intern (Spoiler: Not the Butthead)", "15": "The HiPPO", "16": "The Re-Org Tornado", "17": "The Dotted-Line Hydra", "18": "The Priority Pi\u00f1ata", "19": "The Watermelon Wizard", "20": "The Committee Blob", "21": "Recruiting the Good Ones", "22": "Fighting Fire with Paperwork", "23": "The Great Fridge Cleanout", "24": "Holding the Door"};
+  var p = new URLSearchParams((location.hash || '').slice(1));
+  function g(k, max) { return (p.get(k) || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max); }
+  var to = g('to', 40), from = g('from', 40), note = g('note', 280), why = parseInt(g('why', 1), 10);
+  var ch = parseInt(g('ch', 3), 10), pg = parseInt(g('pg', 4), 10);
+  if (!(why >= 0 && why < REASONS.length)) why = 0;
+  var r = REASONS[why];
+  if (why === 3) r = r.replace('Chapter ___', CH[ch] ? 'Chapter ' + ch : 'Chapter ___');
+  if (why === 4) r = r.replace('page ___', pg > 0 && pg < 1000 ? 'page ' + pg : 'page ___');
+  var $ = function (id) { return document.getElementById(id); };
+  if (to) { $('g-to').textContent = 'For ' + to; $('g-to').hidden = false; document.title = 'For ' + to + ' \u00b7 The Butthead Dimension'; }
+  $('g-sign').textContent = 'Signed: ' + (from || '______') + ', because:';
+  $('g-r').textContent = '\u2611 ' + r;
+  if (why === 3 && CH[ch]) { $('g-ch').textContent = 'Chapter ' + ch + ': ' + CH[ch]; $('g-ch').hidden = false; }
+  if (note) { $('g-note').textContent = note; $('g-note-wrap').hidden = false; }
+}
+</script>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="imprint">
+      <a href="https://clockworkcommons.com"><img src="../img/cc-glyph.svg" alt="Clockwork Commons" width="44" height="45"></a>
+      <p>Published by <a href="https://clockworkcommons.com">Clockwork Commons</a>.<br>Made by people and machines. Free to share.</p>
+    </div>
+    <div class="fine">
+      <p>The text and illustrations of <i>The Butthead Dimension</i> are licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The Clockwork Commons name and device are not covered by that license.</p>
+      <p>Found an error? <a href="mailto:info@clockworkcommons.com">Info@ClockworkCommons.com</a> · Write to Glenn: <a href="mailto:glenn@glennwiddershins.com">Glenn@GlennWiddershins.com</a></p>
+      <p>This site sets no cookies and uses no trackers. · <a href="../printables/index.html">Printables</a> · <a href="../society/index.html">The Golden Gruff Society</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

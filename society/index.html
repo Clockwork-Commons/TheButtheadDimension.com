@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Golden Gruff Society · The Butthead Dimension</title>
+<meta name="claude:search" content="The site for The Butthead Dimension, a satirical field guide to bad coworkers narrated by Glenn Widdershins. Covers, editions, the Playground Scale, and a Chat with Glenn page to paste into an AI assistant. Cream paper, field-guide green, and Gruff the goat.">
+<meta name="description" content="The Golden Gruff Society: the door from the last page of the Penthouse Gift Edition, and the Golden Gruff Award maker.">
+<meta property="og:title" content="The Golden Gruff Society · The Butthead Dimension">
+<meta property="og:description" content="The Golden Gruff Society: the door from the last page of the Penthouse Gift Edition, and the Golden Gruff Award maker.">
+<meta property="og:image" content="https://thebuttheaddimension.com/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/peek-color.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="preview-bar">Private preview. Lines with a dotted underline are new site copy waiting for the editor; the rest is the book's own text.</div>
+<header class="masthead">
+  <div class="wrap mast">
+    <a class="brand" href="../index.html"><img src="../img/peek-color.svg" alt="" width="58" height="30"><span>The Butthead Dimension</span></a>
+    <nav aria-label="Site"><a href="../index.html">Home</a><a href="../read/index.html">Read it free</a><a href="../glenn/index.html">Meet Glenn</a><a href="../quiz/index.html">Am I the Butthead?</a><a href="../naturalists/index.html">The Naturalists</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="society-door">
+  <div class="wrap narrow plate">
+    <img class="gg" src="../img/gold-gruff.svg" alt="Golden Gruff, peeking over the rule." width="172" height="90">
+    <p class="kicker sc">The Penthouse Gift Edition</p>
+    <h1>The Golden Gruff Society</h1>
+    <p class="duty">Members have one duty: to catch a Good One in the act, and say so.</p>
+    <form id="door" class="door" autocomplete="off">
+      <label for="key" class="sc">Member’s key</label>
+      <div class="door-row">
+        <input id="key" name="key" type="text" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="from the last page">
+        <button class="btn btn-solid" type="submit">Open the door</button>
+      </div>
+      <p class="nokey"><button type="button" class="linkish" id="nokey"><span class="draft">I don’t have a key</span></button></p>
+    </form>
+    <p id="greeting" class="greeting" role="status" aria-live="polite" hidden></p>
+    <p class="small center"><span class="draft">Nothing you type here leaves your browser. There’s no sign-up and nothing to remember: the key is the whole membership.</span></p>
+  </div>
+</section>
+
+<section class="sheet tint drawer" id="drawer" hidden>
+  <div class="wrap">
+    <h2 class="sc-head center">The members’ drawer</h2>
+    <div class="maker-grid">
+      <form id="maker" class="maker" autocomplete="off">
+        <h3 class="sc"><span class="draft">The Golden Gruff Award</span></h3>
+        <p class="note"><span class="draft">Caught a Good One in the act? Make them an award. Print it and tuck it into a copy of the book, or save it as a PDF and send it with the free one.</span></p>
+        <label for="who"><span class="draft">Who did you catch?</span></label>
+        <input id="who" type="text" maxlength="48" placeholder="Their name">
+        <fieldset>
+          <legend><span class="draft">What did they do? Pick up to three.</span></legend>
+          <div class="picks"><label class="pick"><input type="checkbox" name="line" value="Refills the coffee pot." checked><span>Refills the coffee pot.</span></label><label class="pick"><input type="checkbox" name="line" value="Says “I don’t know; let me find out.”" checked><span>Says “I don’t know; let me find out.”</span></label><label class="pick"><input type="checkbox" name="line" value="Holds the door." checked><span>Holds the door.</span></label><label class="pick"><input type="checkbox" name="line" value="Says “I’ll take care of it,” and then it’s taken care of."><span><span class="draft">Says “I’ll take care of it,” and then it’s taken care of.</span></span></label><label class="pick"><input type="checkbox" name="line" value="Gives credit first."><span><span class="draft">Gives credit first.</span></span></label><label class="pick"><input type="checkbox" name="line" value="Leaves everything better documented than they found it."><span><span class="draft">Leaves everything better documented than they found it.</span></span></label><label class="pick"><input type="checkbox" name="line" value="Did the boring part first, so nothing caught fire."><span><span class="draft">Did the boring part first, so nothing caught fire.</span></span></label><label class="pick"><input type="checkbox" name="line" value="Fixes problems nobody else noticed."><span><span class="draft">Fixes problems nobody else noticed.</span></span></label><label class="pick"><input type="checkbox" name="line" value="Is the one people go to for help, whatever the org chart says."><span><span class="draft">Is the one people go to for help, whatever the org chart says.</span></span></label><label class="pick"><input type="checkbox" name="line" value="Writes down what was decided."><span><span class="draft">Writes down what was decided.</span></span></label><label class="pick"><input type="checkbox" name="line" value="Keeps backups nobody knew existed."><span><span class="draft">Keeps backups nobody knew existed.</span></span></label><label class="pick"><input type="checkbox" name="line" value="Asks what someone needs before asking whose fault it is."><span><span class="draft">Asks what someone needs before asking whose fault it is.</span></span></label><label class="pick"><input type="checkbox" name="line" value="Shares bad news early, while it’s still small."><span><span class="draft">Shares bad news early, while it’s still small.</span></span></label></div>
+          <label for="own"><span class="draft">Or say it in your own words</span></label>
+          <input id="own" type="text" maxlength="90" placeholder="One line, in their honor">
+        </fieldset>
+        <div class="two">
+          <div><label for="by"><span class="draft">Observed by</span></label><input id="by" type="text" maxlength="40"></div>
+          <div><label for="when"><span class="draft">Date</span></label><input id="when" type="text" maxlength="24"></div>
+        </div>
+        <p class="actions"><button class="btn btn-solid" type="button" id="print"><span class="draft">Print it, or save as PDF</span></button></p>
+        <p class="small"><span class="draft">It’s made right here in your browser. Nothing you type is sent anywhere or kept.</span></p>
+      </form>
+
+      <figure class="award-wrap">
+        <div class="award" id="award" aria-label="The Golden Gruff Award, as it will print">
+          <div class="award-in">
+            <img class="gg" src="../img/gold-gruff.svg" alt="" width="120" height="63">
+            <p class="a-office sc">Office of the Floor Warden · Floor 4</p>
+            <p class="a-title">The Golden Gruff Award</p>
+            <p class="a-small">This certifies that</p>
+            <p class="a-name" id="a-name">&nbsp;</p>
+            <p class="a-small">has been observed in the wild and found to be</p>
+            <p class="a-good sc">One of the Good Ones</p>
+            <ul class="a-lines" id="a-lines"></ul>
+            <div class="a-sign">
+              <div><span class="a-line" id="a-by">&nbsp;</span><span class="a-cap">Observed by</span></div>
+              <div><span class="a-line" id="a-when">&nbsp;</span><span class="a-cap">Date</span></div>
+            </div>
+            <p class="a-witness">Witnessed: Gruff (his mark) <img src="../img/hoofprint.svg" alt="" width="18" height="22"></p>
+            <p class="a-stamp sc">Protected. Do not pin.</p>
+          </div>
+        </div>
+        <figcaption class="small center"><span class="draft">As it will print: one landscape page.</span></figcaption>
+      </figure>
+    </div>
+    <img class="walk" src="../img/gruff-walk.svg" alt="Gruff walking off with his VISITOR badge, a trail of hoofprints behind him." width="660" height="330">
+  </div>
+</section>
+
+<script>
+{
+  var KEY = "GRUFFUS-AUREUS", GREET = {right:"Welcome, member. Gruff has been expecting you. He would never say so.",wrong:"That isn\u2019t the key. But I see you found the Rift, so come in. Gruff won\u2019t tell.",none:"No key? The door was propped open anyway. Somebody around here holds doors."};
+  var norm = function (s) { return s.toUpperCase().replace(/[^A-Z]/g, ''); };
+  var door = document.getElementById('door'), greeting = document.getElementById('greeting'), drawer = document.getElementById('drawer');
+  function open(kind) {
+    greeting.textContent = GREET[kind]; greeting.hidden = false; greeting.className = 'greeting is-' + kind;
+    drawer.hidden = false;
+    setTimeout(function () { drawer.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 900);
+  }
+  door.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var k = document.getElementById('key').value;
+    open(!norm(k) ? 'none' : norm(k) === norm(KEY) ? 'right' : 'wrong');
+  });
+  document.getElementById('nokey').addEventListener('click', function () { open('none'); });
+
+  var $ = function (id) { return document.getElementById(id); };
+  var d = new Date();
+  $('when').value = d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('input[name=line]'));
+  function draw() {
+    var picked = boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; });
+    var own = $('own').value.trim(); if (own) picked.push(own);
+    $('a-name').textContent = $('who').value.trim() || ' ';
+    $('a-by').textContent = $('by').value.trim() || ' ';
+    $('a-when').textContent = $('when').value.trim() || ' ';
+    var ul = $('a-lines'); ul.textContent = '';
+    picked.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+  }
+  function limit(e) {
+    var on = boxes.filter(function (b) { return b.checked; });
+    if (on.length > 3) { e.target.checked = false; }
+    draw();
+  }
+  boxes.forEach(function (b) { b.addEventListener('change', limit); });
+  ['who', 'own', 'by', 'when'].forEach(function (id) { $(id).addEventListener('input', draw); });
+  $('print').addEventListener('click', function () { try { window.print(); } catch (err) {} });
+  draw();
+}
+</script>
+<noscript><style>#drawer{display:block}</style></noscript>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="imprint">
+      <a href="https://clockworkcommons.com"><img src="../img/cc-glyph.svg" alt="Clockwork Commons" width="44" height="45"></a>
+      <p>Published by <a href="https://clockworkcommons.com">Clockwork Commons</a>.<br>Made by people and machines. Free to share.</p>
+    </div>
+    <div class="fine">
+      <p>The text and illustrations of <i>The Butthead Dimension</i> are licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The Clockwork Commons name and device are not covered by that license.</p>
+      <p>Found an error? <a href="mailto:info@clockworkcommons.com">Info@ClockworkCommons.com</a> · Write to Glenn: <a href="mailto:glenn@glennwiddershins.com">Glenn@GlennWiddershins.com</a></p>
+      <p>This site sets no cookies and uses no trackers. · <a href="../printables/index.html">Printables</a> · <a href="../society/index.html">The Golden Gruff Society</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

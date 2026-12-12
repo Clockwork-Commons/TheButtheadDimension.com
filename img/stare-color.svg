@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-86 -124 172 90" width="172" height="90"><defs>
+<pattern id="stcHatch" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3.2" stroke="#1b1b1b" stroke-width="0.6"></line></pattern>
+<pattern id="stcHatchLight" width="6.08" height="6.08" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6.08" stroke="#1b1b1b" stroke-width="0.45"></line></pattern>
+<clipPath id="stcShadeClip" clipPathUnits="objectBoundingBox"><path clip-rule="evenodd" d="M-0.2 -0.2 H1.2 V1.2 H-0.2 Z M-0.39999999999999997 0.24 A0.7 0.64 0 1 0 1 0.24 A0.7 0.64 0 1 0 -0.39999999999999997 0.24 Z"></path></clipPath>
+</defs>
+    <clipPath id="stcPeek"><rect x="-120" y="-140" width="240" height="93"></rect></clipPath>
+    <g clip-path="url(#stcPeek)"><g transform="rotate(-6 0 -60)"><g stroke="#1b1b1b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-12 -97 C-15 -110 -24 -118 -35 -117 C-28 -112 -22 -106 -20 -94 Z" fill="#e2d4b2"></path>
+    <path d="M12 -97 C15 -110 24 -118 35 -117 C28 -112 22 -106 20 -94 Z" fill="#e2d4b2"></path>
+    <path d="M-16.4 -103 L-20.4 -101.4 M-20.6 -108.6 L-24.4 -107.2 M16.4 -103 L20.4 -101.4 M20.6 -108.6 L24.4 -107.2" fill="none" stroke-width="0.8"></path>
+    <path d="M-32 -84 C-44 -93 -60 -99 -77 -98 C-70 -86 -54 -74 -34 -68 Z" fill="#9b998f"></path><path d="M-32 -84 C-44 -93 -60 -99 -77 -98 C-70 -86 -54 -74 -34 -68 Z" fill="url(#stcHatch)" clip-path="url(#stcShadeClip)" stroke="none"></path>
+    <path d="M-38 -82 C-48 -89 -60 -94 -70 -94 C-64 -86 -52 -78 -38 -72 Z" fill="#d8bea2" stroke="none"></path>
+    <path d="M32 -82 C46 -84 62 -76 74 -59 C64 -53 50 -55 33 -64 Z" fill="#9b998f"></path><path d="M32 -82 C46 -84 62 -76 74 -59 C64 -53 50 -55 33 -64 Z" fill="url(#stcHatch)" clip-path="url(#stcShadeClip)" stroke="none"></path>
+    <path d="M38 -77 C50 -78 60 -72 67 -62 C59 -58.6 49 -59.6 38 -66 Z" fill="#d8bea2" stroke="none"></path>
+    <path d="M0 -102 C22 -102 35 -90 36 -72 C37 -56 31 -42 25 -28 C21 -14 13 -2 0 -2 C-13 -2 -21 -14 -25 -28 C-31 -42 -37 -56 -36 -72 C-35 -90 -22 -102 0 -102 Z" fill="#bebcb3"></path>
+    <path d="M-5 -100 C-3 -86 -5 -64 -8 -46 L8 -46 C5 -64 3 -86 5 -100 C2 -101.6 -2 -101.6 -5 -100 Z" fill="#f4f0e6" stroke="none"></path>
+    <path d="M-14 -27 C-16 -40 -9 -47 0 -47 C9 -47 16 -40 14 -27 C13 -20 7 -16 0 -16 C-7 -16 -13 -20 -14 -27 Z" fill="#f4f0e6" stroke="none"></path>
+    <path d="M0 -102 C22 -102 35 -90 36 -72 C37 -56 31 -42 25 -28 C21 -14 13 -2 0 -2 C-13 -2 -21 -14 -25 -28 C-31 -42 -37 -56 -36 -72 C-35 -90 -22 -102 0 -102 Z" fill="url(#stcHatch)" clip-path="url(#stcShadeClip)" stroke="none"></path>
+    <path d="M0 -102 C22 -102 35 -90 36 -72 C37 -56 31 -42 25 -28 C21 -14 13 -2 0 -2 C-13 -2 -21 -14 -25 -28 C-31 -42 -37 -56 -36 -72 C-35 -90 -22 -102 0 -102 Z" fill="none"></path>
+    <path d="M-5.4 -37 C-5.4 -40.4 5.4 -40.4 5.4 -37 C5.4 -33 2.4 -31 0 -31 C-2.4 -31 -5.4 -33 -5.4 -37 Z" fill="#a97f6d" stroke-width="1.2"></path>
+    <path d="M0 -31 L0.4 -25.4" fill="none" stroke-width="1.2"></path>
+    <path d="M-4.6 -22.6 C-1.6 -21.2 3 -21.6 6.8 -24" fill="none" stroke-width="1.6"></path>
+    <path d="M7.4 -25.8 L8.6 -22.8" fill="none" stroke-width="1.1"></path>
+    <circle cx="-15" cy="-62" r="8.8" fill="#f6f1e3" stroke-width="1.4"></circle>
+    <circle cx="-13.6" cy="-62.4" r="5.4" fill="#1b1b1b" stroke="none"></circle>
+    <circle cx="-15.4" cy="-64.6" r="1.8" fill="#f6f1e3" stroke="none"></circle>
+    <circle cx="-11.6" cy="-60.2" r="0.8" fill="#f6f1e3" stroke="none"></circle>
+    <circle cx="15" cy="-62" r="8.8" fill="#f6f1e3" stroke-width="1.4"></circle>
+    <circle cx="14.2" cy="-62.4" r="5.4" fill="#1b1b1b" stroke="none"></circle>
+    <circle cx="12.399999999999999" cy="-64.6" r="1.8" fill="#f6f1e3" stroke="none"></circle>
+    <circle cx="16.2" cy="-60.2" r="0.8" fill="#f6f1e3" stroke="none"></circle>
+    <path d="M-23.6 -79 C-19.6 -86.6 -11 -87 -6.6 -80.4" fill="none" stroke-width="1.7"></path>
+    <path d="M7 -75.4 C11 -76.4 18 -76.6 23.4 -74.6" fill="none" stroke-width="1.7"></path>
+  </g></g></g>
+    <path d="M-86 -47 H86" stroke="#1b1b1b" stroke-width="3.2" stroke-linecap="round"></path>
+    <g transform="translate(-44 -47)" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round">
+      <path d="M-11 -1 C-11 -5 -1.4 -5 -1.4 -1 L-1.4 10 C-1.4 15 -11 15 -11 10 Z" fill="#4a3f33"></path>
+      <path d="M1.4 -1 C1.4 -5 11 -5 11 -1 L11 10 C11 15 1.4 15 1.4 10 Z" fill="#4a3f33"></path>
+    </g><g transform="translate(44 -47)" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round">
+      <path d="M-11 -1 C-11 -5 -1.4 -5 -1.4 -1 L-1.4 10 C-1.4 15 -11 15 -11 10 Z" fill="#4a3f33"></path>
+      <path d="M1.4 -1 C1.4 -5 11 -5 11 -1 L11 10 C11 15 1.4 15 1.4 10 Z" fill="#4a3f33"></path>
+    </g></svg>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send someone the book · The Butthead Dimension</title>
+<meta name="claude:search" content="The site for The Butthead Dimension, a satirical field guide to bad coworkers narrated by Glenn Widdershins. Covers, editions, the Playground Scale, and a Chat with Glenn page to paste into an AI assistant. Cream paper, field-guide green, and Gruff the goat.">
+<meta name="description" content="Fill in the gift page from The Butthead Dimension and send a friend the whole book, free.">
+<meta property="og:title" content="Send someone the book · The Butthead Dimension">
+<meta property="og:description" content="Fill in the gift page from The Butthead Dimension and send a friend the whole book, free.">
+<meta property="og:image" content="https://thebuttheaddimension.com/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/peek-color.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="preview-bar">Private preview. Lines with a dotted underline are new site copy waiting for the editor; the rest is the book's own text.</div>
+<header class="masthead">
+  <div class="wrap mast">
+    <a class="brand" href="../index.html"><img src="../img/peek-color.svg" alt="" width="58" height="30"><span>The Butthead Dimension</span></a>
+    <nav aria-label="Site"><a href="../index.html">Home</a><a href="../read/index.html">Read it free</a><a href="../glenn/index.html">Meet Glenn</a><a href="../quiz/index.html">Am I the Butthead?</a><a href="../naturalists/index.html">The Naturalists</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head"><div class="wrap narrow">
+  <p class="kicker sc"><span class="draft">Give it free</span></p>
+  <h1><span class="draft">Send someone the book</span></h1>
+  <p class="dek"><span class="draft">Fill in the gift page, then send it from your own email. They get a page with their name on it and the whole book, free.</span></p>
+</div></section>
+<section class="sheet"><div class="wrap gift-grid">
+  <form id="gf" class="gift-form" autocomplete="off" onsubmit="return false">
+    <label for="to"><span class="draft">Their name</span></label><input id="to" type="text" maxlength="40">
+    <label for="from"><span class="draft">Your name</span></label><input id="from" type="text" maxlength="40">
+    <fieldset><legend><span class="draft">Because:</span></legend><label class="reason"><input type="radio" name="why" value="0" checked><span>You’re one of the Good Ones, and you deserve a laugh.</span></label><label class="reason"><input type="radio" name="why" value="1"><span>You got promoted. Congratulations, and sorry.</span></label><label class="reason"><input type="radio" name="why" value="2"><span>You’re leaving, and you’ll need this where you’re going.</span></label><label class="reason"><input type="radio" name="why" value="3"><span>You’re staying. So am I. Let’s both read Chapter <select id="ch" aria-label="Which chapter"><option value="">pick one</option><option value="1">Chapter 1, The Over-Delegator</option><option value="2">Chapter 2, The Ping Vampire</option><option value="3">Chapter 3, The Reply-All Kraken</option><option value="4">Chapter 4, The Information Dragon</option><option value="5">Chapter 5, The Passive-Aggressive Prophet</option><option value="6">Chapter 6, The AI Slop Merchant</option><option value="7">Chapter 7, The Arsonist-Firefighter</option><option value="8">Chapter 8, The Micromanager from Dimension 9</option><option value="9">Chapter 9, The Seagull Manager</option><option value="10">Chapter 10, The Phantom Boss</option><option value="11">Chapter 11, The Feedback Fog Machine</option><option value="12">Chapter 12, The Deadline Illusionist</option><option value="13">Chapter 13, The Meeting Necromancer</option><option value="14">Chapter 14, The Chaos Intern (Spoiler: Not the Butthead)</option><option value="15">Chapter 15, The HiPPO</option><option value="16">Chapter 16, The Re-Org Tornado</option><option value="17">Chapter 17, The Dotted-Line Hydra</option><option value="18">Chapter 18, The Priority Piñata</option><option value="19">Chapter 19, The Watermelon Wizard</option><option value="20">Chapter 20, The Committee Blob</option><option value="21">Chapter 21, Recruiting the Good Ones</option><option value="22">Chapter 22, Fighting Fire with Paperwork</option><option value="23">Chapter 23, The Great Fridge Cleanout</option><option value="24">Chapter 24, Holding the Door</option></select>.</span></label><label class="reason"><input type="radio" name="why" value="4"><span>No reason. Definitely no reason. Please see page <input id="pg" type="number" min="1" max="245" inputmode="numeric" aria-label="Which page" class="pg">.</span></label></fieldset>
+    <label for="note"><span class="draft">A note of your own (optional)</span></label>
+    <textarea id="note" maxlength="280" rows="3"></textarea>
+    <p class="small"><span class="draft">Page numbers are the free PDF’s. Nothing you type is sent to us or kept: it rides along in the link, and only you and the person you send it to will see it.</span></p>
+  </form>
+  <div class="gift-send">
+    <div class="gift-card" id="preview" aria-live="polite"></div>
+    <h2 class="sc-head"><span class="draft">Send it</span></h2>
+    <p class="actions send">
+      <a class="btn btn-solid" id="mail" href="#"><span class="draft">Open in my email</span></a>
+      <a class="btn btn-line" id="outlook" href="#" rel="noopener"><span class="draft">Outlook on the web</span></a>
+      <a class="btn btn-line" id="gmail" href="#" rel="noopener">Gmail</a>
+      <button class="btn btn-line" type="button" id="copy"><span class="draft">Copy the link</span></button>
+      <button class="btn btn-line" type="button" id="share" hidden><span class="draft">Share</span></button>
+    </p>
+    <p class="mono small" id="copied" role="status" hidden><span class="draft">Link copied.</span></p>
+    <p class="small"><span class="draft">Your email opens with the message written for you. Change anything before you send it.</span></p>
+  </div>
+</div></section>
+<script>
+{
+  var REASONS = ["You\u2019re one of the Good Ones, and you deserve a laugh.", "You got promoted. Congratulations, and sorry.", "You\u2019re leaving, and you\u2019ll need this where you\u2019re going.", "You\u2019re staying. So am I. Let\u2019s both read Chapter ___.", "No reason. Definitely no reason. Please see page ___."];
+  var CH = {"1": "The Over-Delegator", "2": "The Ping Vampire", "3": "The Reply-All Kraken", "4": "The Information Dragon", "5": "The Passive-Aggressive Prophet", "6": "The AI Slop Merchant", "7": "The Arsonist-Firefighter", "8": "The Micromanager from Dimension 9", "9": "The Seagull Manager", "10": "The Phantom Boss", "11": "The Feedback Fog Machine", "12": "The Deadline Illusionist", "13": "The Meeting Necromancer", "14": "The Chaos Intern (Spoiler: Not the Butthead)", "15": "The HiPPO", "16": "The Re-Org Tornado", "17": "The Dotted-Line Hydra", "18": "The Priority Pi\u00f1ata", "19": "The Watermelon Wizard", "20": "The Committee Blob", "21": "Recruiting the Good Ones", "22": "Fighting Fire with Paperwork", "23": "The Great Fridge Cleanout", "24": "Holding the Door"};
+  var BASE = 'https://thebuttheaddimension.com/gift/open.html';
+  var $ = function (id) { return document.getElementById(id); };
+  function val(id) { return ($(id).value || '').trim(); }
+  function state() {
+    var w = +(document.querySelector('input[name=why]:checked') || { value: 0 }).value;
+    return { to: val('to'), from: val('from'), why: w, ch: w === 3 ? val('ch') : '', pg: w === 4 ? val('pg') : '', note: val('note') };
+  }
+  function reasonText(s) {
+    var r = REASONS[s.why];
+    if (s.why === 3) r = r.replace('Chapter ___', s.ch ? 'Chapter ' + s.ch : 'Chapter ___');
+    if (s.why === 4) r = r.replace('page ___', s.pg ? 'page ' + s.pg : 'page ___');
+    return r;
+  }
+  function link(s) {
+    var p = new URLSearchParams();
+    ['to', 'from', 'why', 'ch', 'pg', 'note'].forEach(function (k) { if (s[k] !== '' && s[k] !== undefined) p.set(k, s[k]); });
+    return BASE + '#' + p.toString();
+  }
+  function message(s) {
+    var hi = s.to ? s.to + ',' : 'Hi,';
+    var lines = [hi, '', 'I thought of you while reading The Butthead Dimension. ' + reasonText(s)];
+    if (s.why === 3 && s.ch && CH[s.ch]) lines.push('(Chapter ' + s.ch + ': ' + CH[s.ch] + '.)');
+    if (s.note) lines.push('', s.note);
+    lines.push('', 'Here\u2019s your copy, free:', link(s), '', s.from || '');
+    return lines.join('\n');
+  }
+  var SUBJECT = "A field guide for you: The Butthead Dimension";
+  function update() {
+    var s = state(), body = message(s), card = $('preview');
+    card.textContent = '';
+    var h = document.createElement('p'); h.className = 'gc-h'; h.textContent = 'This Field Guide Was Given to You By'; card.appendChild(h);
+    var who = document.createElement('p'); who.className = 'gc-sign'; who.textContent = 'Signed: ' + (s.from || '______') + ', because:'; card.appendChild(who);
+    var r = document.createElement('p'); r.className = 'gc-r'; r.textContent = '\u2611 ' + reasonText(s); card.appendChild(r);
+    if (s.to) { var t = document.createElement('p'); t.className = 'gc-to'; t.textContent = 'For ' + s.to; card.insertBefore(t, h); }
+    if (s.note) { var n = document.createElement('p'); n.className = 'gc-note'; n.textContent = s.note; card.appendChild(n); }
+    $('mail').href = 'mailto:?subject=' + encodeURIComponent(SUBJECT) + '&body=' + encodeURIComponent(body);
+    $('outlook').href = 'https://outlook.office.com/mail/deeplink/compose?subject=' + encodeURIComponent(SUBJECT) + '&body=' + encodeURIComponent(body);
+    $('gmail').href = 'https://mail.google.com/mail/?view=cm&fs=1&su=' + encodeURIComponent(SUBJECT) + '&body=' + encodeURIComponent(body);
+  }
+  $('gf').addEventListener('input', update);
+  $('gf').addEventListener('change', update);
+  $('ch').addEventListener('change', function () { document.querySelector('input[name=why][value="3"]').checked = true; update(); });
+  $('pg').addEventListener('input', function () { document.querySelector('input[name=why][value="4"]').checked = true; update(); });
+  $('copy').addEventListener('click', function () {
+    var u = link(state());
+    try { navigator.clipboard.writeText(u).then(function () { $('copied').hidden = false; }, function () { window.prompt('Copy this link:', u); }); } catch (e) {}
+  });
+  if (navigator.share) {
+    $('share').hidden = false;
+    $('share').addEventListener('click', function () {
+      var s = state(); navigator.share({ title: SUBJECT, text: message(s).split('\n').slice(0, 3).join(' '), url: link(s) }).catch(function () {});
+    });
+  }
+  update();
+}
+</script>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="imprint">
+      <a href="https://clockworkcommons.com"><img src="../img/cc-glyph.svg" alt="Clockwork Commons" width="44" height="45"></a>
+      <p>Published by <a href="https://clockworkcommons.com">Clockwork Commons</a>.<br>Made by people and machines. Free to share.</p>
+    </div>
+    <div class="fine">
+      <p>The text and illustrations of <i>The Butthead Dimension</i> are licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The Clockwork Commons name and device are not covered by that license.</p>
+      <p>Found an error? <a href="mailto:info@clockworkcommons.com">Info@ClockworkCommons.com</a> · Write to Glenn: <a href="mailto:glenn@glennwiddershins.com">Glenn@GlennWiddershins.com</a></p>
+      <p>This site sets no cookies and uses no trackers. · <a href="../printables/index.html">Printables</a> · <a href="../society/index.html">The Golden Gruff Society</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
