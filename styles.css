@@ -80,9 +80,10 @@ button.btn { font-size: 1.05rem; }
 
 /* editions */
 .editions { list-style: none; padding: 0; margin: 2rem 0 1rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6rem; align-items: start; }
-.ed { text-align: center; }
-.ed img { width: 100%; max-width: 13rem; box-shadow: 0 8px 18px rgba(29,36,32,0.22); }
-.ed-free { aspect-ratio: 300 / 458; max-width: 13rem; margin: 0 auto; background: var(--paper2); border: 2px dashed var(--rule); display: grid; place-items: center; }
+.ed { text-align: center; min-width: 0; }
+.ed-pic { height: 20rem; display: flex; align-items: flex-end; justify-content: center; }
+.ed-pic > img { height: 100%; width: auto; max-width: none; box-shadow: 0 8px 18px rgba(29,36,32,0.22); }
+.ed-free { aspect-ratio: 600 / 915; height: 100%; margin: 0 auto; background: var(--paper2); border: 2px dashed var(--rule); display: grid; place-items: center; }
 .ed-free img { width: 70%; box-shadow: none; }
 .ed h3 { font: 1.3rem 'Fell SC', serif; margin: 0.9rem 0 0.1rem; color: var(--green); }
 .price { margin: 0 0 0.4rem; font-weight: 700; }
@@ -344,3 +345,5 @@ p, li, dd { text-wrap: pretty; }
 .gc-list li.on { color: var(--ink); font-weight: 600; }
 .gc-list li.on .gc-box { color: var(--ox); }
 .gift-card.big .gc-list li { font-size: 1.15rem; }
+
+@media (max-width: 40rem) { .ed-pic { height: 13rem; } .editions { gap: 1.2rem; } }
