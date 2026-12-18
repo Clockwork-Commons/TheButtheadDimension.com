@@ -435,3 +435,24 @@ p, li, dd { text-wrap: pretty; }
 .log-wrap { width: min(64rem, calc(100vw - 2rem)); position: relative; left: 50%; transform: translateX(-50%); }
 .ed h3 { min-height: 2.5em; display: flex; align-items: flex-end; justify-content: center; }
 @media (max-width: 40rem) { .ed h3 { min-height: 0; } }
+/* From the Files */
+.files { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1.6rem; }
+.file a { text-decoration: none; color: inherit; display: block; }
+.file img, .file-tab { width: 100%; aspect-ratio: 340 / 440; object-fit: cover; object-position: top; border: 1px solid var(--rule); box-shadow: 0 4px 10px rgba(29,36,32,0.12); background: #fff; display: block; }
+.file-tab { display: grid; place-content: center; text-align: center; background: #e9dfc4; color: var(--green); font-size: 0.95rem; line-height: 1.4; padding: 1rem; border-top: 18px solid #d8c99f; }
+.file h2 { font: 1.25rem/1.2 'Caslon Display', serif; color: var(--green); margin: 0.7rem 0 0.3rem; }
+.file a:hover h2 { text-decoration: underline; }
+.file p { margin: 0; font-size: 0.95rem; }
+.kicker a { color: inherit; }
+/* "Buy the book" in the masthead, on every page */
+.buy-pill { order: 3; font: 0.95rem 'Fell SC', serif; color: var(--green); background: var(--gilt-lt); text-decoration: none; padding: 0.3rem 0.85rem 0.35rem; border-radius: 3px; white-space: nowrap; }
+.buy-pill:hover { background: #fff3c4; }
+.buy-pill .draft { text-decoration-color: var(--ox); }
+.masthead nav { order: 2; }
+@media (max-width: 52rem) { .buy-pill { order: 1; margin-left: auto; } .masthead nav { order: 4; width: 100%; } }
+.masthead nav { gap: 0.2rem 0.95rem; }
+.brand { font-size: 1.25rem; }
+@media (max-width: 52rem) {
+  .brand { font-size: 1.12rem; }
+  .buy-pill { font-size: 0.82rem; padding: 0.25rem 0.6rem 0.3rem; }
+}
