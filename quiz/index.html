@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aCrgHraIZ9SY7KcAs2X3Jb4gTkZ71WRK6bM9JstpKnM='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pojO7T7kXJhRpTdiLy4pXKk1XC8PJnaRdVWYNtysg6k='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Am I the Butthead? · The Butthead Dimension</title>
 <meta name="claude:search" content="The site for The Butthead Dimension, a satirical field guide to bad coworkers narrated by Glenn Widdershins. Covers, editions, the Playground Scale, and a Chat with Glenn page to paste into an AI assistant. Cream paper, field-guide green, and Gruff the goat.">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../img/peek-color.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../styles.css?v=b18b8755ab">
+<link rel="stylesheet" href="../styles.css?v=cf6e999fcf">
 </head>
 <body>
 <div class="preview-bar">Private preview. Lines with a dotted underline are new site copy waiting for the editor; the rest is the book's own text.</div>
@@ -248,7 +248,13 @@
       <div id="mine-list"></div>
     </div>
     <p><strong>One more rule.</strong> For every statement where you scored a 2, read the “If This Is You” section of that chapter. They’re short. They’re kind. They work.</p><p><strong>What the total can’t tell you.</strong> It counts how many of these habits you have, not what one of them costs the people around you. Three 2s can land in the table as “Doofus,” and the people on the other end of them would not agree. Go by your 2s, not your total. And now that you’ve written a 2 down, you know about it. Keep the habit and the Playground Scale calls that a Stinker.</p><p>This quiz only looks for the twenty creatures in this book. It can’t see shouting, threats, or anything covered by the big exception in How to Use. A low score is good news about twenty habits. It is not a clean bill of health.</p><p><strong>Your creatures.</strong> Every 2 is a strong match for that chapter’s creature, and every 1 is a moderate match. If you have more than one 2, your primary is the one that stung most to write down.</p><p>Braver version: hand this page to someone who works with you and ask them to score you. Then compare. The gap between the two columns is the most honest number in this book.</p><p>Retake this quiz every six months. I’ve moved from Numbskull to Doofus. Some weeks I’m a Good One. I’m very proud of those weeks.</p>
-    <p class="actions"><a class="btn btn-solid" href="../printables/index.html"><span class="draft">Print the quiz for the braver version</span></a></p>
+    <p class="actions"><a class="btn btn-line" href="../printables/index.html"><span class="draft">Print the quiz for the braver version</span></a></p>
+    <div id="quiz-ask" hidden><aside class="paper-ask ">
+  <div class="pa-covers"><a href="../index.html#editions"><img src="../img/cover-mailroom.jpg" alt="The Mailroom Edition" width="80" height="120" loading="lazy"></a><a href="../index.html#editions" class="is-pick"><img src="../img/cover-middle-management.jpg" alt="The Middle Management Edition" width="80" height="120" loading="lazy"></a><a href="../index.html#editions"><img src="../img/cover-penthouse.jpg" alt="The Penthouse Gift Edition" width="80" height="120" loading="lazy"></a></div>
+  <div class="pa-text"><p class="pa-lead"><span class="draft">Know someone who’d score higher? There’s a polite way to tell them.</span></p>
+    <p class="actions"><a class="btn btn-solid" href="../index.html#editions"><span class="draft">Give them the book</span></a></p>
+    <p class="pa-why small"><span class="draft">Buying a printed edition helps Clockwork Commons make more books that are free to read and share.</span></p></div>
+</aside></div>
   </div>
 </section>
 
@@ -294,6 +300,7 @@
     $('basis').hidden = done || !answered;
     $('basis').textContent = 'Based on ' + answered + ' of 20 answers so far. Any you leave blank count as 0, never.';
     var mine = $('mine'), list = $('mine-list');
+    $('quiz-ask').hidden = answered < 15;
     if (answered && (twos.length || ones.length)) {
       list.textContent = '';
       [['Strong match', twos], ['Moderate match', ones]].forEach(function (g) {
