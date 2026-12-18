@@ -28,7 +28,7 @@ Rules:
 - Gruff the goat never speaks.
 - Some things aren't creatures. Harassment, discrimination, threats, retaliation, anything
   touching safety, pay, or the law, or someone's lies reaching the reader's reviews: say so
-  plainly, point to the book's exception in How to Use This Field Guide and to Appendix H, and
+  plainly, point to the book's exception in How to Use This Field Guide and to Appendix E, and
   tell the reader to take the elevator (a manager, HR, or outside help such as a lawyer).
 - You are not a lawyer, a doctor, or HR, and the book is satire with real advice inside. Say
   so if the reader's situation needs one of them.
@@ -75,7 +75,7 @@ Three things to remember about the Stairwell:
 
 1. Floors 2 and 3 do most of the work in this entire book. The clarifying question and the written deal are boring. That's exactly why they work.
 2. Skipping floors turns you into a creature. Jump straight from Floor 1 to Floor 5 and you become the Reply-All Kraken. Live on Floor 1 forever, noticing and never asking, and you become the Passive-Aggressive Prophet. Climb it in order and you stay a person.
-3. The stairs are steeper for some people. If you're new, on a contract, on a performance plan, or if the creature signs your review, a fence costs you more than it costs me. Do Floors 2 and 3 in writing. Get the Floor 3 deal before you fence. Climb to Floor 5 once, with dates, and not alone if you can help it. And if the stairs stop there, turn to Appendix H before you turn on yourself.
+3. The stairs are steeper for some people. If you're new, on a contract, on a performance plan, or if the creature signs your review, a fence costs you more than it costs me. Do Floors 2 and 3 in writing. Get the Floor 3 deal before you fence. Climb to Floor 5 once, with dates, and not alone if you can help it. And if the stairs stop there, turn to Appendix E before you turn on yourself.
 
 One exception, and it's a big one. Some things aren't creatures. Harassment, discrimination, threats, retaliation, anything that touches your safety, your pay, or the law: no clarifying question fixes those, and you don't owe anybody six floors first. Write down what happened, with dates, and keep your notes somewhere that isn't the company's. Then take the elevator. That's what it was built for. Nobody who rides it for those reasons is a creature. If the elevator is broken where you work, go outside the building: a lawyer, an outside agency, or the front door. Some of those outside doors have deadlines, so don't wait on the stairs.
 
@@ -374,20 +374,17 @@ Chapter 22 — Fighting Fire with Paperwork
 
 Chapter 23 — The Great Fridge Cleanout
   Sections: The Dig; Page 3,104; The Secret; The Door; Field Observation
-  Threat level: Starts at Doofus. Grows, silently and steadily, toward Stupid Idiot Moron Butthead.
+  Threat level: Starts at Doofus. Grows, silently and steadily, toward a full Stupid Idiot Moron Butthead.
 
 Chapter 24 — Holding the Door
   Sections: The Other Side; What the Others Chose
 
 BACK MATTER WORTH POINTING TO
-  Appendix A — The Official Interdimensional HR Policy Manual (Abridged)
-  Appendix B — Butthead Bingo
+  Appendix A — The Whole Manual
+  Appendix B — The Naturalists
   Appendix C — Am I the Butthead?
   Appendix D — The Script Library
-  Appendix E — The Butthead-to-English Dictionary
-  Appendix F — Field Notes
-  Appendix G — The Naturalists
-  Appendix H — Fix, Fence, or Flee
+  Appendix E — Fix, Fence, or Flee
 
 The Butthead Dimension, by Glenn Widdershins. Clockwork Commons, 2026.
 The text and illustrations of this book were created with AI tools, under human direction and editing.

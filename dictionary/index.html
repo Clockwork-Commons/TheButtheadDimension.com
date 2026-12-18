@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BHiKk25tSbKas/ZYE/Xpe6Xyo/59PPI2sW5FcMM2KtA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Butthead-to-English Dictionary · The Butthead Dimension</title>
+<meta name="claude:search" content="The site for The Butthead Dimension, a satirical field guide to bad coworkers narrated by Glenn Widdershins. Covers, editions, the Playground Scale, and a Chat with Glenn page to paste into an AI assistant. Cream paper, field-guide green, and Gruff the goat.">
+<meta name="description" content="A phrasebook for travelers in the Dimension: what your coworkers say, and what they mean.">
+<meta property="og:title" content="The Butthead-to-English Dictionary · The Butthead Dimension">
+<meta property="og:description" content="A phrasebook for travelers in the Dimension: what your coworkers say, and what they mean.">
+<meta property="og:image" content="https://thebuttheaddimension.com/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/peek-color.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css?v=8fe7e4377a">
+</head>
+<body>
+<div class="preview-bar">Private preview. Lines with a dotted underline are new site copy waiting for the editor; the rest is the book's own text.</div>
+<header class="masthead">
+  <div class="wrap mast">
+    <a class="brand" href="../index.html"><img src="../img/peek-color.svg" alt="" width="58" height="30"><span>The Butthead Dimension</span></a>
+    <nav aria-label="Site"><a href="../index.html">Home</a><a href="../read/index.html">Read it free</a><a href="../glenn/index.html">Meet Glenn</a><a href="../quiz/index.html">Am I the Butthead?</a><a href="../bingo/index.html">Butthead Bingo</a><a href="../naturalists/index.html">The Naturalists</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head"><div class="wrap narrow">
+  <p class="kicker sc"><span class="draft">From the field guide’s files</span></p>
+  <h1>The Butthead-to-English Dictionary</h1>
+  <p class="dek">A phrasebook for travelers in the Dimension</p>
+</div></section>
+<section class="sheet"><div class="wrap narrow">
+  <p class="dict-find"><label for="dict-q"><span class="draft">Look up a phrase</span></label>
+    <input type="search" id="dict-q" autocomplete="off" placeholder="Circle back"></p>
+  <table class="dict"><thead><tr><th class="sc">When they say…</th><th class="sc">They mean…</th></tr></thead>
+    <tbody id="dict-rows"><tr><td>“Quick question.”</td><td>Long question.</td></tr><tr><td>“Let’s circle back.”</td><td>No, but later.</td></tr><tr><td>“Let’s put a pin in it.”</td><td>Never.</td></tr><tr><td>“Let’s take this offline.”</td><td>I’d prefer no witnesses.</td></tr><tr><td>“Per my last email.”</td><td>I am now visibly upset.</td></tr><tr><td>“No need to respond tonight.”</td><td>I’m making you read this at midnight.</td></tr><tr><td>“Interesting choice.”</td><td>I’ll be saying “told you so” in six weeks.</td></tr><tr><td>“Certainly!”</td><td>A robot wrote the next nine hundred words.</td></tr><tr><td>“I was up all night.”</td><td>Please applaud. Please don’t ask why.</td></tr><tr><td>“Just loop me in on everything.”</td><td>I’d like to watch you staple.</td></tr><tr><td>“TBD.”</td><td>The Illusionist has struck.</td></tr><tr><td>“Can-do attitude!”</td><td>Please stop telling me about risks.</td></tr><tr><td>“Are we all sure?”</td><td>A dead decision is rising.</td></tr><tr><td>“Boldly reimagined.”</td><td>Rotated ninety degrees.</td></tr><tr><td>“Fine by me if it’s fine with the others.”</td><td>Nobody will ever approve this.</td></tr><tr><td>“We’re green-ish.”</td><td>We are red.</td></tr><tr><td>“Let’s form a subcommittee.”</td><td>A Blob is reproducing.</td></tr><tr><td>“Synergy.”</td><td>Working together.</td></tr><tr><td>“Leverage.”</td><td>Use.</td></tr><tr><td>“Bandwidth.”</td><td>Time, described as if you were a router.</td></tr><tr><td>“Low-hanging fruit.”</td><td>Something we should have done years ago.</td></tr><tr><td>“We’re like a family here.”</td><td>We’ll be asking about your weekends.</td></tr><tr><td>“My door is always open.”</td><td>Please book a time. It is not urgent.</td></tr><tr><td>“You’re on track for next cycle.”</td><td>There’s a carrot, and you are not going to reach it.</td></tr><tr><td>“We want to hear from you!”</td><td>A survey is coming. Nothing else is.</td></tr><tr><td>“Optional, but encouraged.”</td><td>Mandatory.</td></tr><tr><td>“I’ll get back to you.”</td><td>Goodbye.</td></tr><tr><td>“Thoughts?”</td><td>Please approve this.</td></tr><tr><td>“Moving forward…”</td><td>Please stop bringing up what I did.</td></tr><tr><td>“I don’t know; let me find out.”</td><td>Exactly what it says. You’ve found a Good One.</td></tr><tr><td>“Let’s socialize this deck.”</td><td>Nobody wants to own the decision.</td></tr><tr><td>“We’re building the plane while flying it.”</td><td>We skipped the planning phase.</td></tr></tbody></table>
+  <p class="note center" id="dict-none" hidden><span class="draft">Not in the phrasebook yet. Glenn takes submissions at Glenn@GlennWiddershins.com.</span></p>
+</div></section>
+<script>
+{
+  var q = document.getElementById('dict-q'), rows = Array.prototype.slice.call(document.querySelectorAll('#dict-rows tr'));
+  q.addEventListener('input', function () {
+    var t = q.value.trim().toLowerCase(), shown = 0;
+    rows.forEach(function (r) { var on = !t || r.textContent.toLowerCase().indexOf(t) !== -1; r.hidden = !on; if (on) shown++; });
+    document.getElementById('dict-none').hidden = shown > 0;
+  });
+}
+</script>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="imprint">
+      <a href="https://clockworkcommons.com"><img src="../img/cc-glyph.svg" alt="Clockwork Commons" width="44" height="45"></a>
+      <p>Published by <a href="https://clockworkcommons.com">Clockwork Commons</a>.<br>Made by people and machines. Free to share.</p>
+    </div>
+    <div class="fine">
+      <p>The text and illustrations of <i>The Butthead Dimension</i> are licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The Clockwork Commons name and device are not covered by that license.</p>
+      <p>Found an error? <a href="mailto:info@clockworkcommons.com">Info@ClockworkCommons.com</a> · Write to Glenn: <a href="mailto:glenn@glennwiddershins.com">Glenn@GlennWiddershins.com</a></p>
+      <p>This site sets no cookies and uses no trackers. · <a href="../printables/index.html">Printables</a> · <a href="../field-notes/index.html">Field Notes</a> · <a href="../dictionary/index.html">The Dictionary</a> · <a href="../hr-policy/index.html">The HR Policy Manual</a> · <a href="../society/index.html">The Golden Gruff Society</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
