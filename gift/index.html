@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FGU2a4uvGchbIfq6UXC+rMhxzM5ZkmU5udfYIJDaZ84='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-C1T7Yy+9g1q1joeoTYlt89wmkbcgyHicI9ZjDmxH5xs='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Send someone the book · The Butthead Dimension</title>
+<title>Send someone the free PDF · The Butthead Dimension</title>
 <meta name="claude:search" content="The site for The Butthead Dimension, a satirical field guide to bad coworkers narrated by Glenn Widdershins. Covers, editions, the Playground Scale, and a Chat with Glenn page to paste into an AI assistant. Cream paper, field-guide green, and Gruff the goat.">
-<meta name="description" content="Fill in the gift page from The Butthead Dimension and send a friend the whole book, free.">
-<meta property="og:title" content="Send someone the book · The Butthead Dimension">
-<meta property="og:description" content="Fill in the gift page from The Butthead Dimension and send a friend the whole book, free.">
+<meta name="description" content="Fill in the gift page from The Butthead Dimension and send a friend the whole book as a free PDF.">
+<meta property="og:title" content="Send someone the free PDF · The Butthead Dimension">
+<meta property="og:description" content="Fill in the gift page from The Butthead Dimension and send a friend the whole book as a free PDF.">
 <meta property="og:image" content="https://thebuttheaddimension.com/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -30,8 +30,8 @@
 
 <section class="page-head"><div class="wrap narrow">
   <p class="kicker sc"><span class="draft">Give it free</span></p>
-  <h1><span class="draft">Send someone the book</span></h1>
-  <p class="dek"><span class="draft">Fill in the gift page, then send it from your own email. They get a page with their name on it and the whole book, free.</span></p>
+  <h1><span class="draft">Send someone the free PDF</span></h1>
+  <p class="dek"><span class="draft">Fill in the gift page, then send it from your own email. They get a page with their name on it and the whole book as a free PDF.</span></p>
 </div></section>
 <section class="sheet"><div class="wrap gift-grid">
   <form id="gf" class="gift-form" autocomplete="off">
@@ -127,7 +127,7 @@ function scrub(s) {
     var lines = [hi, '', 'I thought of you while reading The Butthead Dimension. ' + reasonText(s)];
     if (s.why === 3 && s.ch && CH[s.ch]) lines.push('(Chapter ' + s.ch + ': ' + CH[s.ch] + '.)');
     if (s.note) lines.push('', s.note);
-    lines.push('', 'Here\u2019s your copy, free:', link(s), '', s.from || '');
+    lines.push('', 'Here\u2019s your copy, a free PDF:', link(s), '', s.from || '');
     return lines.join('\n');
   }
   var SUBJECT = "A field guide for you: The Butthead Dimension";
